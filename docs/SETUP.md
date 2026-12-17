@@ -82,7 +82,7 @@ Install Gmail, Helpdesk, X and YouTube as Chrome apps (Chrome menu → Cast, sav
 - Install CleanShot X, Snagit and Shottr.
 - Keys with a CleanShot icon in the guide are set in CleanShot's settings, and Shift Command 2 in Shottr's. Gemini's are set in Gemini, and Siri image search is built into macOS. The rest are Raycast commands.
 - `snag` and `shot` keep the original image in Pictures/Shortcut Captures.
-- `lens` replaces the clipboard and opens Google Images. Paste the image there.
+- Install the Google Lens extension from the Raycast Store and set its command to Hyper L.
 
 ## 6. Todoist
 

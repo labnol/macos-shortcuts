@@ -19,7 +19,7 @@ static int mic(BOOL change){
  }
  puts(value?"Default input is muted":"Default input is unmuted");return 0;
 }
-static int image(BOOL lens,BOOL test){
+static int image(BOOL test){
  NSPasteboard *pb=test?[NSPasteboard pasteboardWithUniqueName]:NSPasteboard.generalPasteboard;
  if(test){
   NSImage *sample=[[NSImage alloc]initWithSize:NSMakeSize(750,140)];
@@ -30,10 +30,6 @@ static int image(BOOL lens,BOOL test){
  NSInteger version=pb.changeCount;
  NSImage *im=[[NSImage alloc]initWithPasteboard:pb];
  if(!im)return fail("Copy an image first");
- if(lens){
-  if(![NSWorkspace.sharedWorkspace openURL:[NSURL URLWithString:@"https://images.google.com/"]])return fail("Could not open Google Images");
-  puts("Click the Lens camera and press Command V to send the image.");return 0;
- }
  CGImageRef cg=[im CGImageForProposedRect:NULL context:nil hints:nil];if(!cg)return fail("Cannot read image");
  VNRecognizeTextRequest *req=[VNRecognizeTextRequest new];req.recognitionLevel=VNRequestTextRecognitionLevelAccurate;
  VNImageRequestHandler *handler=[[VNImageRequestHandler alloc]initWithCGImage:cg options:@{}];
@@ -53,6 +49,6 @@ int main(int argc,const char **argv){@autoreleasepool{
  if(argc!=2)return 1;
  NSString *mode=@(argv[1]);
  if([mode isEqual:@"mute"]||[mode isEqual:@"status"])return mic([mode isEqual:@"mute"]);
- if([mode isEqual:@"ocr"]||[mode isEqual:@"test"]||[mode isEqual:@"lensclip"])return image([mode isEqual:@"lensclip"],[mode isEqual:@"test"]);
+ if([mode isEqual:@"ocr"]||[mode isEqual:@"test"])return image([mode isEqual:@"test"]);
  return 1;
 }}

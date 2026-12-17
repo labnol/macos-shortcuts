@@ -3,8 +3,6 @@ set -eu
 case "$1" in
  snag) app='Snagit';;
  shot) app='Shottr';;
- lens) /usr/sbin/screencapture -i -c -t png || exit 0
-       exec "$(dirname "$0")/utility" lensclip;;
  *) exit 1;;
 esac
 dir="$HOME/Pictures/Shortcut Captures"
