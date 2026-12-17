@@ -4,7 +4,7 @@ const EVERYWHERE = 'Everywhere';
 
 const CAPTURES = 'Captures';
 
-// Each is both a page and the group its shortcuts belong to
+// Pages of their own, and groups in bindings.js
 const AI = 'AI';
 const DICTATION = 'Dictation';
 const WINDOWS = 'Windows';
@@ -25,7 +25,7 @@ const CONTEXTS = [
 const PLAN = [
   ['Week 1', ['app.chrome', 'app.build', 'app.rex', 'app.term', 'Apps.Option+Space']],
   ['Week 2', ['chrome.search-tabs', 'clipboard.history', 'todoist.quick-add', 'capture.save', 'gemini.speak']],
-  ['Week 3', ['rect.D', 'rect.F', 'rect.G', 'gemini.share', 'Apps.Shift+Cmd+7']],
+  ['Week 3', ['rect.D', 'rect.F', 'rect.G', 'gemini.share', 'gemini.mini']],
 ];
 
 // The Captures page, grouped by what you want to do
@@ -44,12 +44,14 @@ const DICTATION_TASKS = [
 
 // The AI page, grouped by what you want to do
 const AI_TASKS = [
-  ['Start a chat', ['Apps.Option+Space', 'gemini.mini', 'gemini.full', 'application.gpt']],
+  ['Start a chat', ['Apps.Option+Space', 'gemini.mini', 'application.gpt', 'application.claude', 'gemini.full']],
   ['Start by voice', ['claude.voice', 'chatgpt.voice']],
   ['Ask about the screen', ['Apps.Shift+Cmd+7', 'gemini.share', 'chatgpt.area', 'chatgpt.appshot']],
   ['Write or edit for me', ['gemini.speak']],
   ['Fix or polish my text', ['command.fix', 'command.polish']],
 ];
+
+const ONE_BOARD = [DICTATION, AI]; // Pages drawn as one keyboard, each key marked with what to hold
 
 const SNAP = 'Snap one window';
 const ARRANGE = 'Arrange several windows';
@@ -77,6 +79,8 @@ const WINDOW_TASKS = [
 ];
 
 // Colours for the keys that open apps and tools. The names are tone classes in style.css
+const PAGE_TASKS = { [DICTATION]: DICTATION_TASKS, [AI]: AI_TASKS, [CAPTURES]: CAPTURE_TASKS, [WINDOWS]: WINDOW_TASKS };
+
 const CATEGORIES = { ai: 'AI', search: 'Search and utilities', chat: 'Messages', code: 'Code and capture' };
 
 const OVERLAY = 'Overlay'; // Layer that shows several modifier sets on one keyboard
@@ -92,6 +96,9 @@ const MODE = { RECALL: 'recall', MATCH: 'match', ALIAS: 'alias' };
 const FRAME_GRID = { COLUMNS: 24, ROWS: 12 }; // Window frames in bindings.js use this grid
 
 const MODIFIERS = ['Hyper', 'Control', 'Option', 'Shift', 'Cmd'];
+
+// Board keys that light up for each modifier
+const HELD_KEYS = { Hyper: 'Caps', Cmd: ['Cmd', 'Right Cmd'], Option: ['Option', 'Right Option'], Shift: ['Shift', 'Right Shift'] };
 
 const SYMBOLS = {
   Shift: '⇧',
@@ -141,11 +148,11 @@ const TIPS = {
   [DICTATION]: 'Raycast, Gemini, Claude and ChatGPT, each on its own key.',
   'Hold to talk': 'For a sentence or two. Hold the key, talk, then let go.',
   'Hands-free': 'For anything longer. Start it, talk, then press the key again to stop.',
-  [AI]: 'Raycast fixes your words. Gemini sees your screen. Claude writes and thinks.',
+  [AI]: '<span class="green">✦</span> means hold Caps Lock. Raycast fixes your words. Gemini sees your screen. Claude writes and thinks.',
   'Fix or polish my text': 'Fix corrects mistakes and keeps your words. Polish rewrites for clarity.',
   'Write or edit for me': 'Select text, hold fn and say what you want, such as “shorter” or “decline politely”.',
   'Ask about the screen': 'Gemini: Hyper K for an area, add Shift for the window. ChatGPT: ⌃⌥⇧4 for an area, both ⌘ keys for the window and all its text.',
-  'Start a chat': 'Hyper and the app’s letter: J Claude, I Gemini, O ChatGPT. Add Shift to open the app.',
+  'Start a chat': 'Hyper J messages Claude and Hyper I messages Gemini. Add Shift for their apps. Hyper O opens ChatGPT, then press ⌘N.',
   'Start by voice': 'M dictates to Claude. V talks with ChatGPT, which talks back.',
   [WINDOWS]: 'Focus a window, then hold ⌃⌥. D F G are thirds. One row up, E R T are two thirds.',
   [SNAP]: 'Focus a window, hold ⌃⌥ and press the key shown.',

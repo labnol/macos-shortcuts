@@ -84,9 +84,9 @@ Install Gmail, Helpdesk, X and YouTube as Chrome apps (Chrome menu → Cast, sav
 ## 5. Screenshots (optional)
 
 - Install CleanShot X, Snagit and Shottr.
-- Keys with a CleanShot icon in the guide are set in CleanShot's settings, and Shift Command 2 in Shottr's. Gemini's are set in Gemini, and Siri image search is built into macOS. The rest are Raycast commands.
+- Keys with a CleanShot icon in the guide are set in CleanShot's settings, and Shift Command 2 in Shottr's. Gemini's are set in Gemini, ChatGPT's in ChatGPT, and Siri image search is built into macOS. The rest are Raycast commands.
 - `snag` and `shot` keep the original image in Pictures/Shortcut Captures.
-- Install the Google Lens extension from the Raycast Store and set its command to Hyper L.
+- Install the Google Lens extension from the Raycast Store and set its command to Hyper L and its alias to `lens`.
 
 ## 6. Todoist
 
@@ -107,11 +107,13 @@ Raycast, Gemini, Claude and ChatGPT can all dictate in any app, and some share k
 | Claude | Quick write → Dictate | Right Shift |
 | ChatGPT | Global dictation | Right Option (double-tap for hands-free) |
 
+- In ChatGPT, leave Single-tap shortcut empty, or one tap of right Option starts dictation.
+- If a double-tap of right Option starts Gemini as well as ChatGPT, set Gemini's Tap to speak to double-tap fn.
 - In Claude, turn on Dictate anywhere and set the Speak and Type keys to Off, as both use right Option.
 - In Claude and ChatGPT, turn off the dictation key for their own chat box. Raycast's Command D works there.
 - In System Settings → Keyboard, set the 🌐 key to Do Nothing, or macOS also reacts to fn.
 
-Set the other AI keys like this:
+Set the other AI keys like this. In Raycast, first move Switch to Claude to Hyper Shift J and clear the key for Switch to Gemini, or the apps will find Hyper J and Hyper I taken.
 
 | App | Setting | Key |
 | --- | --- | --- |
@@ -127,7 +129,7 @@ Set the other AI keys like this:
 | Gemini | Full chat | Hyper Shift I |
 | ChatGPT | Voice chat hotkey | Hyper Shift V |
 
-To make Polish, find Improve Writing in Raycast and duplicate it (Command D). Name the copy Polish, set Output Behavior to Replace Selection, then give it the alias `polish` and its key. Raycast's AI needs a paid plan.
+To make Polish, find Improve Writing in Raycast and duplicate it from the Action Panel (Command K). Name the copy Polish, set Output Behavior to Replace Selection, then give it the alias `polish` and its key. Raycast's AI needs a paid plan.
 
 ## 8. Permissions
 

@@ -12,7 +12,7 @@ Each row in bindings.js has these fields:
 | g | group |
 | t | title |
 | l | short keycap label (optional) |
-| k | shortcut. Shortcuts made only of modifier keys are written Hold, Tap or Double-tap, then the key |
+| k | shortcut. Shortcuts made only of modifier keys are written Hold, Tap or Double-tap, then the key. Both Command keys at once are Cmd+Right Cmd |
 | a | Raycast alias |
 | n | note |
 | s | where the key is set |

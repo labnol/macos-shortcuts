@@ -100,10 +100,9 @@ cat <<CHECK
   Set Caps Lock to Hyper (Ctrl+Option+Command), tap for Escape.
   Use shortcuts.html to restore aliases and hotkeys.
   Install Gmail, Helpdesk, X and YouTube as Chrome apps.
-  Set Raycast dictation to a double-tap of right Command.
-  Set Gemini's own shortcuts in Gemini Settings.
+  Set the dictation and AI keys in Raycast, Gemini, Claude and ChatGPT (docs/SETUP.md step 7).
   Set Quick Add to Hyper N and Quick Ramble to Hyper Shift N in Todoist.
-  Set Quick Chat to Hyper Shift J in Claude and Show Quick Access to Hyper 1 in 1Password.
+  Set Show Quick Access to Hyper 1 in 1Password.
   Set up window layouts in Raycast (see docs/SETUP.md). Configure Vimium.
   Grant Accessibility, screen recording and microphone access only as needed.
   Test the note preview on a public page and cancel before saving.

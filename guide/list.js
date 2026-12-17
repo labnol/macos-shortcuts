@@ -78,10 +78,7 @@ const sectionHtml = (title, rows) =>
 const sections = () => {
   const term = normalize($('search').value);
   if (term) return [['Search results', searchRows(term)]];
-  if (view.context === DICTATION) return dictationSections();
-  if (view.context === AI) return aiSections();
-  if (view.context === CAPTURES) return captureSections();
-  if (view.context === WINDOWS) return windowSections();
+  if (PAGE_TASKS[view.context]) return pageSections(view.context);
   const rows = rowsIn(view.context);
   const groups = [...Map.groupBy(rows, (row) => row.g)];
   if (view.context !== EVERYWHERE) return groups;
@@ -106,12 +103,16 @@ const sheetHtml = (title, legend, board, groups) =>
     '</article>',
   ].join('');
 
-// The Windows and Captures pages on paper. Only the Captures notes are worth the space
+const oneBoardSheetHtml = (page) => sheetHtml(page, `<p class="legend">${TIPS[page]}</p>`, boardHtml(page, page), []);
+
+// The keyboards of the other pages on paper. Their shortcuts are already in the list, except the Captures notes
 const renderSheet = () => {
   const hold = '<p class="legend">Hold <span class="green">Control</span> and <span class="green">Option</span>, then press a key</p>';
   $('sheet').innerHTML = [
-    sheetHtml('Window management', hold, boardHtml(WINDOWS, WINDOW_LAYER), windowSections()),
-    sheetHtml('Screenshots and captures', legendHtml(), boardHtml(CAPTURES, OVERLAY), captureSections()),
+    sheetHtml('Window management', hold, boardHtml(WINDOWS, WINDOW_LAYER), pageSections(WINDOWS)),
+    oneBoardSheetHtml(DICTATION),
+    oneBoardSheetHtml(AI),
+    sheetHtml('Screenshots and captures', legendHtml(), boardHtml(CAPTURES, OVERLAY), pageSections(CAPTURES)),
   ].join('');
   for (const details of $('sheet').lastElementChild.querySelectorAll('details')) details.open = true;
 };

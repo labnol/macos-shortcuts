@@ -147,6 +147,8 @@ button.key:active { transform: translateY(2px); box-shadow: none; }
 .key .screen + span { font-size: .95em; } /* Or "Upper corner" touches the edge */
 /* Own line, or "Double-tap" breaks at its hyphen and runs under the icon */
 .key em { display: block; color: var(--soft); font-style: normal; white-space: nowrap; }
+.key i { display: block; font-style: normal; white-space: nowrap; }
+.key i em { display: inline; }
 .key.lit { background: var(--lit); color: var(--led); }
 .key.lit::after { content: ''; position: absolute; top: 8px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--led); }
 .key.chosen { outline: 3px solid var(--led); outline-offset: 0; }
