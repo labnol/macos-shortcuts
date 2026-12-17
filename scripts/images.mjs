@@ -1,7 +1,7 @@
 // Save each keyboard from the printed guide as a PNG in images/, for the README.
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
@@ -10,6 +10,7 @@ const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const PAGE_WIDTH = 1054; // A4 landscape less the 9mm print margins, in CSS pixels
 const SCALE = 2; // Sharp on Retina screens
 const PAGE_HEIGHT = 4000; // Taller than the guide, as clips past the viewport come out misplaced
+const POLL_MS = 100;
 
 // Image name: the legend above the keyboard, then the keyboard
 const SHOTS = {
@@ -25,7 +26,10 @@ const chrome = spawn(CHROME, ['--headless=new', `--user-data-dir=${profile}`, '-
 
 try {
   const portFile = join(profile, 'DevToolsActivePort');
-  while (!existsSync(portFile)) await sleep(100);
+  while (!existsSync(portFile)) {
+    if (chrome.exitCode !== null) throw new Error('Chrome quit before it started');
+    await sleep(POLL_MS);
+  }
   const [port] = readFileSync(portFile, 'utf8').split('\n');
   const targets = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
   const ws = new WebSocket(targets.find(({ type }) => type === 'page').webSocketDebuggerUrl);
@@ -38,6 +42,10 @@ try {
     if (message.method === 'Page.loadEventFired') onLoad();
     pending.get(message.id)?.(message);
   };
+  // Or a crash mid-run would leave the pending calls waiting forever
+  ws.onclose = () => {
+    for (const settle of pending.values()) settle({ error: { message: 'Chrome closed the connection' } });
+  };
   let lastId = 0;
   const send = (method, params = {}) =>
     new Promise((resolve, reject) => {
@@ -45,8 +53,11 @@ try {
       pending.set(id, ({ result, error }) => (error ? reject(new Error(`${method}: ${error.message}`)) : resolve(result)));
       ws.send(JSON.stringify({ id, method, params }));
     });
-  const evaluate = async (expression) =>
-    (await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true })).result.value;
+  const evaluate = async (expression) => {
+    const { result, exceptionDetails } = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+    if (exceptionDetails) throw new Error(exceptionDetails.exception?.description || exceptionDetails.text);
+    return result.value;
+  };
 
   await send('Page.enable');
   await send('Emulation.setEmulatedMedia', { media: 'print' });
@@ -58,11 +69,10 @@ try {
   await evaluate(`drawBoard(EVERYWHERE, 'Hyper'); renderSheet();
     Promise.all([...document.images].map((image) => image.decode()))`);
 
-  mkdirSync(new URL('../images/', import.meta.url), { recursive: true });
-  for (const [name, [top, bottom]] of Object.entries(SHOTS)) {
+  for (const [name, [topSelector, bottomSelector]] of Object.entries(SHOTS)) {
     const clip = await evaluate(`(() => {
-      const first = document.querySelector('${top}').getBoundingClientRect();
-      const last = document.querySelector('${bottom}').getBoundingClientRect();
+      const first = document.querySelector('${topSelector}').getBoundingClientRect();
+      const last = document.querySelector('${bottomSelector}').getBoundingClientRect();
       const y = Math.floor(first.top); // A fractional offset blurs the image
       return { x: 0, y, width: ${PAGE_WIDTH}, height: Math.ceil(last.bottom) - y, scale: 1 };
     })()`);
@@ -71,7 +81,6 @@ try {
   }
   ws.close();
 } finally {
-  chrome.kill();
-  await once(chrome, 'exit'); // Chrome writes to its profile until it exits
+  if (chrome.kill()) await once(chrome, 'exit'); // Chrome writes to its profile until it exits
   rmSync(profile, { recursive: true, force: true });
 }

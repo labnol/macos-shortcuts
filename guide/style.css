@@ -254,7 +254,7 @@ dialog > form { display: flex; justify-content: space-between; align-items: cent
   main { max-width: none; padding: 0; }
   .scroll { overflow: visible; }
   #heading { min-height: 0; margin-bottom: 1mm; }
-  .credit { position: absolute; top: 0; right: 0; padding: 0; margin: 0; font-size: 9px; } /* Top of page 1, as a page of its own at the end */
+  .credit { position: absolute; top: 0; right: 0; padding: 0; margin: 0; font-size: 9px; } /* Top of page 1. At the end it spills onto a page of its own */
   #heading h2 { display: block; font-size: 15px; }
   .board { min-width: 0; gap: 4px; padding: 6px; margin-bottom: 4mm; break-inside: avoid; }
   .keyrow { gap: 4px; }

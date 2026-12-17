@@ -1,6 +1,6 @@
 # Setup
 
-Steps 5 and 6 are optional.
+Step 5 is optional.
 
 ## 1. Install
 
@@ -33,6 +33,7 @@ Global shortcuts use Hyper, so plain Control, Option and Command stay free for t
 | Control M | Menu bar search |
 | Control Option + key | Window layouts (step 4) |
 | Shift Command + number or ↓ | Screenshots (step 5) |
+| Hold fn, double-tap Option, Option Shift Space | Gemini |
 
 Some keys are set in the app itself, not in Raycast:
 
@@ -42,14 +43,14 @@ Some keys are set in the app itself, not in Raycast:
 | Todoist | Hyper Shift N | Quick Ramble |
 | Claude | Hyper Shift J | Quick Chat |
 | 1Password | Hyper 1 | Show Quick Access |
-| Gemini | see the guide | Set in Gemini Settings |
+| Gemini | Hyper K, Hyper Shift K and the keys above | Gemini's own shortcuts |
 
 Install Gmail, Helpdesk, X and YouTube as Chrome apps (Chrome menu → Cast, save and share → Install page as app), so their keys switch to a single window. Configure Vimium in Chrome.
 
 ## 4. Window layouts
 
 1. Quit any other window manager.
-2. In Raycast Settings → Window Management, apply the **Magnet** preset.
+2. In Raycast Settings → Window Management, apply the **Magnet** preset. It sets halves, quarters, thirds, two thirds, maximise, larger, smaller, centre and restore.
 3. Change these keys (all with Control Option):
 
    | Key | Command |
@@ -79,11 +80,11 @@ Install Gmail, Helpdesk, X and YouTube as Chrome apps (Chrome menu → Cast, sav
 ## 5. Screenshots (optional)
 
 - Install CleanShot X, Snagit and Shottr.
-- Keys with a CleanShot icon in the guide are set in CleanShot's settings. Shift Command 2 is set in Shottr's settings. Siri image search is built into macOS.
+- Keys with a CleanShot icon in the guide are set in CleanShot's settings, and Shift Command 2 in Shottr's. Gemini's are set in Gemini, and Siri image search is built into macOS. The rest are Raycast commands.
 - `snag` and `shot` keep the original image in Pictures/Shortcut Captures.
 - `lens` replaces the clipboard and opens Google Images. Paste the image there.
 
-## 6. Todoist (optional)
+## 6. Todoist
 
 - Check that the `td` CLI is in /opt/homebrew/bin or /usr/local/bin.
 - Sign in, then check with `td auth status`.
@@ -96,7 +97,9 @@ Grant these only when a command asks:
 
 - **Accessibility**: reading selected text
 - **Screen recording**: screenshots
-- **Microphone**: `mute` toggles the default input; check it before a call
+- **Microphone**: Raycast dictation
+
+`mute` toggles the default microphone. Check its state before a call.
 
 ## Remove
 

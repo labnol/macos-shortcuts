@@ -1,7 +1,7 @@
 # Change a shortcut
 
 1. Edit **guide/bindings.js**. It's a reference for setting keys by hand, not a Raycast import.
-2. Commit. A pre-commit hook rebuilds the PDF and the keyboard pictures in images/. Turn it on once with `git config core.hooksPath .githooks`, or run `scripts/pdf.sh` yourself.
+2. Commit. A pre-commit hook rebuilds the PDF and the keyboard pictures in images/. Turn it on once with `git config core.hooksPath .githooks`, or run `scripts/pdf.sh` yourself. Both need Node 22 or later and Google Chrome.
 3. After changing the Objective-C helpers, run `scripts/build.sh`. It compiles them and runs the capture tests.
 
 Each row in bindings.js has these fields:
@@ -12,7 +12,7 @@ Each row in bindings.js has these fields:
 | g | group |
 | t | title |
 | l | short keycap label (optional) |
-| k | shortcut. Keys pressed alone are written Hold, Tap or Double-tap, then the key |
+| k | shortcut. Shortcuts made only of modifier keys are written Hold, Tap or Double-tap, then the key |
 | a | Raycast alias |
 | n | note |
 | s | where the key is set |
