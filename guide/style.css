@@ -19,6 +19,7 @@
   --amber: light-dark(#b45309, #fbbf24);
   --pink: light-dark(#be185d, #f9a8d4);
   --violet: light-dark(#6d28d9, #c4b5fd);
+  --cyan: light-dark(#0891b2, #67e8f9);
   --tint: 14%;
   --warn: light-dark(#a33d12, #ff9d70);
   --key-edge: light-dark(#9ea5ae, #000);
@@ -81,6 +82,7 @@ code { padding: 2px 7px; background: var(--cap-empty); font-family: ui-monospace
 .tone-corners { --tone: var(--amber); }
 .tone-halves { --tone: var(--pink); }
 .tone-ai { --tone: var(--violet); }
+.tone-voice { --tone: var(--cyan); }
 .tone-search { --tone: var(--blue); }
 .tone-chat { --tone: var(--pink); }
 .tone-code { --tone: var(--amber); }
@@ -139,6 +141,7 @@ code { padding: 2px 7px; background: var(--cap-empty); font-family: ui-monospace
 div.key:not(.lit) b { opacity: .5; }
 button.key { background: var(--cap); color: var(--ink); box-shadow: 0 2px 0 var(--key-edge); }
 button.key[class*=tone-] { background: color-mix(in srgb, var(--tone) var(--tint), var(--cap)); }
+button.key.tone-voice { --tint: 30%; } /* Cyan is pale at the usual tint, and blends into the grey case */
 button.key:hover { background: var(--lit); }
 button.key:active { transform: translateY(2px); box-shadow: none; }
 .key .icon { position: absolute; top: 4px; right: 4px; width: 38px; height: 38px; }
@@ -172,6 +175,7 @@ div.key.blue::after { background: var(--blue); }
 .legend .blue, .legend .blue ~ .green { margin-left: 14px; }
 .legend [class*=tone-] { background: color-mix(in srgb, var(--tone) var(--tint), var(--cap)); color: var(--tone); }
 .legend .tone-code { color: light-dark(#92400e, var(--amber)); } /* Amber text fails AA contrast on its light tint */
+.legend .tone-voice { color: light-dark(#155e75, var(--cyan)); } /* So does cyan */
 .legend .white { border: 1px solid var(--line); background: var(--cap); }
 .legend .green { background: var(--lit); color: var(--led); }
 .legend .blue { background: var(--blue-lit); color: var(--blue); }

@@ -81,7 +81,7 @@ const WINDOW_TASKS = [
 // Colours for the keys that open apps and tools. The names are tone classes in style.css
 const PAGE_TASKS = { [DICTATION]: DICTATION_TASKS, [AI]: AI_TASKS, [CAPTURES]: CAPTURE_TASKS, [WINDOWS]: WINDOW_TASKS };
 
-const CATEGORIES = { ai: 'AI', search: 'Search and utilities', chat: 'Messages', code: 'Code and capture' };
+const CATEGORIES = { ai: 'AI', voice: 'Voice', search: 'Search and utilities', chat: 'Messages', code: 'Code and capture' };
 
 const OVERLAY = 'Overlay'; // Layer that shows several modifier sets on one keyboard
 
@@ -148,7 +148,7 @@ const TIPS = {
   [DICTATION]: 'Raycast, Gemini, Claude and ChatGPT, each on its own key.',
   'Hold to talk': 'For a sentence or two. Hold the key, talk, then let go.',
   'Hands-free': 'For anything longer. Start it, talk, then press the key again to stop.',
-  [AI]: '<span class="green">✦</span> means hold Caps Lock. Raycast fixes your words. Gemini sees your screen. Claude writes and thinks.',
+  [AI]: '<span class="green">✦</span> Hold Caps Lock <span class="tone-ai">Type or ask</span> <span class="tone-voice">Talk</span> Raycast fixes your words. Gemini sees your screen. Claude writes and thinks.',
   'Fix or polish my text': 'Fix corrects mistakes and keeps your words. Polish rewrites for clarity.',
   'Write or edit for me': 'Select text, hold fn and say what you want, such as “shorter” or “decline politely”.',
   'Ask about the screen': 'Gemini: Hyper K for an area, add Shift for the window. ChatGPT: ⌃⌥⇧4 for an area, both ⌘ keys for the window and all its text.',
