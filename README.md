@@ -1,5 +1,7 @@
 # Mac keyboard setup
 
+./bootstrap.sh previews the apps to install and prints the setup checklist. Add --install to install them and build the helpers.
+
 Run ./build.sh in this folder after installing Apple Command Line Tools. It compiles three local helpers and runs mocked capture tests. Repeat after changing the Objective-C sources.
 
 Open Shortcut-Studio.html locally in Chrome. It shows each shortcut on a keyboard with the icon of the app it opens. The Captures tab puts the screenshot and recording keys on one keyboard. The Windows tab shows where each key puts a window. Pick an app or a set of modifiers, hold the real modifier keys to preview them, or press / to search. Mac-Keyboard-Guide.pdf is the same reference for printing, with every app's shortcuts. Run ./pdf.sh to rebuild it after changing bindings.js. Stars and practice progress stay in the browser.
@@ -24,3 +26,7 @@ An icon is the name of a 128px PNG in guide/icons, an emoji, or capital initials
 5. Install CleanShot X, Snagit and Shottr for the capture keys. Set every key with a CleanShot icon in CleanShot's own settings, and Shift Command 2 in Shottr's. The rest are Raycast commands, except Gemini's, and Siri's, which is built into macOS. The snag and shot commands keep their originals in Pictures/Shortcut Captures. Lens replaces the clipboard and opens Google Images for manual paste. Check the microphone state before a call.
 
 To remove, unregister commands in Raycast before removing this folder. App settings, permissions and shortcuts are separate. Keep credentials, private Raycast exports and local caches out of Git.
+
+## License
+
+MIT
