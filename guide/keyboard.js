@@ -4,20 +4,18 @@ const view = { context: EVERYWHERE, layer: 'Hyper', selected: null, held: null }
 
 const contextOf = (row) => (row.s === APP_REFERENCE ? row.g : EVERYWHERE);
 
-const captureSections = () => CAPTURE_TASKS.map(([title, ids]) => [title, ids.map(findRow)]);
-
-const windowSections = () => WINDOW_TASKS.map(([title, ids]) => [title, ids.map(findRow)]);
+const pageSections = (page) => PAGE_TASKS[page].map(([title, ids]) => [title, ids.map(findRow)]);
 
 const rowsIn = (context) => {
-  if (context === CAPTURES) return captureSections().flatMap(([, rows]) => rows);
   if (context === WINDOWS) return BINDINGS.filter((row) => row.g === WINDOWS);
+  if (PAGE_TASKS[context]) return pageSections(context).flatMap(([, rows]) => rows);
   return BINDINGS.filter((row) => contextOf(row) === context);
 };
 
-/** A layer is what you hold or press first: "Hyper+Shift", "G >", or "" for a bare key. */
+/** A layer is what you hold or press first: "Hyper+Shift", "G >", "Double-tap", or "" for a bare key. */
 const placeOf = (row) => {
   const gesture = gestureOf(row.k);
-  if (gesture) return { key: gesture[1], layer: GESTURES };
+  if (gesture) return { key: gesture[1], layer: gesture[0] };
   const steps = row.k.split(' > ');
   const held = steps.pop().split('+');
   const key = held.pop();
@@ -33,6 +31,7 @@ const layersIn = (context) => {
     const shown = OVERLAY_SETS.map(({ layer }) => layer);
     return [[OVERLAY, rows.filter((row) => shown.includes(placeOf(row).layer))]];
   }
+  if (ONE_BOARD.includes(context)) return [[context, rows]];
   return [...Map.groupBy(rows, (row) => placeOf(row).layer)];
 };
 
@@ -45,13 +44,24 @@ const layerName = (layer) => {
 const litKeys = (layer) => {
   if (layer === OVERLAY) return OVERLAY_SETS.flatMap((set) => litKeys(set.layer));
   if (layer.endsWith(' >')) return [layer.slice(0, -2)];
-  return layer.split('+').flatMap((key) => ({ Hyper: 'Caps', Cmd: ['Cmd', 'Right Cmd'] })[key] || key);
+  return layer.split('+').flatMap((key) => HELD_KEYS[key] || key);
 };
 
 const overlayColour = (key, row) =>
   OVERLAY_SETS.find(({ layer }) => (row ? placeOf(row).layer === layer : litKeys(layer).includes(key)))?.colour;
 
-const holdHtml = (row) => `<em>${gestureOf(row.k)?.[0] || layerName(placeOf(row).layer)}</em>`;
+// Hyper is ✦, so the keys on a one-board page have room for their labels
+const holdHtml = (row) => `<em>${(gestureOf(row.k)?.[0] || layerName(placeOf(row).layer)).replace('Hyper', '✦')}</em>`;
+
+const nameOf = (row) => row.l || row.t.replace(/^(Switch to|Open|Go to) /, '');
+
+/** Each shortcut on the key, with what to hold, when the page has one board. */
+const captionHtml = (keyRows, layer) => {
+  const [row] = keyRows;
+  if (!ONE_BOARD.includes(layer)) return escapeHtml(nameOf(row));
+  if (keyRows.every((item) => nameOf(item) === nameOf(row))) return keyRows.map(holdHtml).join('') + escapeHtml(nameOf(row));
+  return keyRows.map((item) => `<i>${holdHtml(item)} ${escapeHtml(nameOf(item))}</i>`).join('');
+};
 
 // A short mark leaves room for the label. Sets without one show their modifiers
 const overlayHoldHtml = (row) => {
@@ -64,13 +74,14 @@ const isChosen = (row, key, layer) =>
   row === view.selected || (layer === OVERLAY && view.selected && placeOf(view.selected)?.key === key);
 
 const keyHtml = ([key, width, legend = key], rows, layer) => {
-  const row = rows.get(key);
+  const keyRows = rows.get(key) ?? [];
+  const [row] = keyRows;
   const lit = litKeys(layer).includes(key);
   const classes = [
     'key',
     lit && 'lit',
     legend !== key && 'wide',
-    row && isChosen(row, key, layer) && 'chosen',
+    keyRows.some((item) => isChosen(item, key, layer)) && 'chosen',
     layer === OVERLAY && overlayColour(key, row),
     layer !== OVERLAY && CATEGORIES[row?.c] && `tone-${row.c}`,
   ];
@@ -78,10 +89,9 @@ const keyHtml = ([key, width, legend = key], rows, layer) => {
   const hint = key === 'Caps' && lit ? '<small>Hold for Hyper, tap for Escape</small>' : '';
   if (!row) return `<div ${attributes}><b>${escapeHtml(legend)}</b>${hint}</div>`;
   const label = `<b>${escapeHtml(SYMBOLS[key] || legend)}${layer === OVERLAY ? overlayHoldHtml(row) : ''}</b>`;
-  const name = row.l || row.t.replace(/^(Switch to|Open|Go to) /, '');
   return [
     `<button ${attributes} data-id="${escapeHtml(row.i)}" aria-label="${escapeHtml(`${row.k}: ${row.t}`)}">`,
-    `${label}${pictureHtml(row)}<span>${layer === GESTURES ? holdHtml(row) : ''}${escapeHtml(name)}</span></button>`,
+    `${label}${pictureHtml(row)}<span>${captionHtml(keyRows, layer)}</span></button>`,
   ].join('');
 };
 
@@ -94,7 +104,7 @@ const renderDock = () => {
 
 const boardHtml = (context, layer) => {
   const [, shown] = layersIn(context).find(([name]) => name === layer);
-  const rows = new Map(shown.map((row) => [placeOf(row).key, row]));
+  const rows = Map.groupBy(shown, (row) => placeOf(row).key); // One-board pages can put two shortcuts on a key
   return KEY_ROWS.map(
     (keys) => `<div class="keyrow">${keys.map((key) => keyHtml(key, rows, layer)).join('')}</div>`
   ).join('');
@@ -109,7 +119,7 @@ const legendHtml = () => {
 
 /** The title is for paper, where no tab shows which keyboard this is. */
 const headingHtml = (context, layer) => {
-  if (layer === OVERLAY) return '';
+  if (layer === OVERLAY || ONE_BOARD.includes(layer)) return '';
   const [, shown] = layersIn(context).find(([name]) => name === layer);
   const badges = Object.entries(CATEGORIES)
     .filter(([category]) => shown.some((row) => row.c === category))
@@ -130,6 +140,10 @@ const renderBoard = () => {
   drawBoard(context, layer);
   if (layer === OVERLAY) {
     $('layers').innerHTML = legendHtml();
+    return;
+  }
+  if (ONE_BOARD.includes(layer)) {
+    $('layers').innerHTML = `<p class="legend">${TIPS[layer]}</p>`;
     return;
   }
   $('layers').innerHTML = layersIn(context)

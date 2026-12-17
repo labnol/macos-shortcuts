@@ -29,11 +29,14 @@ Global shortcuts use Hyper, so plain Control, Option and Command stay free for t
 | Key | Does |
 | --- | --- |
 | Command Space | Raycast |
-| Double-tap right Command | Raycast dictation |
+| Command D | Raycast dictation (step 7) |
+| Double-tap right Shift | Raycast Quick Fix (step 7) |
 | Control M | Menu bar search |
 | Control Option + key | Window layouts (step 4) |
 | Shift Command + number or ↓ | Screenshots (step 5) |
-| Hold fn, double-tap Option, Option Shift Space | Gemini |
+| Hold fn, double-tap left Option | Gemini dictation (step 7) |
+| Hold right Shift | Claude dictation (step 7) |
+| Hold or double-tap right Option | ChatGPT dictation (step 7) |
 
 Some keys are set in the app itself, not in Raycast:
 
@@ -41,9 +44,10 @@ Some keys are set in the app itself, not in Raycast:
 | --- | --- | --- |
 | Todoist | Hyper N | Quick Add |
 | Todoist | Hyper Shift N | Quick Ramble |
-| Claude | Hyper Shift J | Quick Chat |
+| Claude | Hyper J, Hyper Shift M | Message Claude, dictate a new chat |
+| ChatGPT | Hyper Shift V | Voice chat |
 | 1Password | Hyper 1 | Show Quick Access |
-| Gemini | Hyper K, Hyper Shift K and the keys above | Gemini's own shortcuts |
+| Gemini | Hyper I, Hyper Shift I, Hyper K, Hyper Shift K and the keys above | Gemini's own shortcuts |
 
 Install Gmail, Helpdesk, X and YouTube as Chrome apps (Chrome menu → Cast, save and share → Install page as app), so their keys switch to a single window. Configure Vimium in Chrome.
 
@@ -80,9 +84,9 @@ Install Gmail, Helpdesk, X and YouTube as Chrome apps (Chrome menu → Cast, sav
 ## 5. Screenshots (optional)
 
 - Install CleanShot X, Snagit and Shottr.
-- Keys with a CleanShot icon in the guide are set in CleanShot's settings, and Shift Command 2 in Shottr's. Gemini's are set in Gemini, and Siri image search is built into macOS. The rest are Raycast commands.
+- Keys with a CleanShot icon in the guide are set in CleanShot's settings, and Shift Command 2 in Shottr's. Gemini's are set in Gemini, ChatGPT's in ChatGPT, and Siri image search is built into macOS. The rest are Raycast commands.
 - `snag` and `shot` keep the original image in Pictures/Shortcut Captures.
-- `lens` replaces the clipboard and opens Google Images. Paste the image there.
+- Install the Google Lens extension from the Raycast Store and set its command to Hyper L and its alias to `lens`.
 
 ## 6. Todoist
 
@@ -91,13 +95,49 @@ Install Gmail, Helpdesk, X and YouTube as Chrome apps (Chrome menu → Cast, sav
 - Hyper S sends the page URL and any selected text to your Todoist Inbox.
 - To test, open a public page, press Hyper Shift S and cancel the preview.
 
-## 7. Permissions
+## 7. Dictation and AI
+
+Raycast, Gemini, Claude and ChatGPT can all dictate in any app, and some share keys by default. Give each one its own:
+
+| App | Setting | Key |
+| --- | --- | --- |
+| Raycast | Dictation | Command D |
+| Gemini | Hold while speaking | Hold fn |
+| Gemini | Tap to speak | Double-tap Option (the left one) |
+| Claude | Quick write → Dictate | Right Shift |
+| ChatGPT | Global dictation | Right Option (double-tap for hands-free) |
+
+- In ChatGPT, leave Single-tap shortcut empty, or one tap of right Option starts dictation.
+- If a double-tap of right Option starts Gemini as well as ChatGPT, set Gemini's Tap to speak to double-tap fn.
+- In Claude, turn on Dictate anywhere and set the Speak and Type keys to Off, as both use right Option.
+- In Claude and ChatGPT, turn off the dictation key for their own chat box. Raycast's Command D works there.
+- In System Settings → Keyboard, set the 🌐 key to Do Nothing, or macOS also reacts to fn.
+
+Set the other AI keys like this. In Raycast, first move Switch to Claude to Hyper Shift J and clear the key for Switch to Gemini, or the apps will find Hyper J and Hyper I taken.
+
+| App | Setting | Key |
+| --- | --- | --- |
+| Raycast | Settings → AI → Quick Fix | Double-tap right Shift |
+| Raycast | Polish (see below) | Hyper Shift P |
+| Gemini | Select from screen | Hyper K |
+| Gemini | Share active window | Hyper Shift K |
+| ChatGPT | Screenshot selection to new chat | Control Option Shift 4 (its default) |
+| ChatGPT | Appshots | Both Command keys (its default) |
+| Claude | Message Claude from anywhere | Hyper J |
+| Claude | Dictate a new chat message | Hyper Shift M |
+| Gemini | Mini chat | Hyper I |
+| Gemini | Full chat | Hyper Shift I |
+| ChatGPT | Voice chat hotkey | Hyper Shift V |
+
+To make Polish, find Improve Writing in Raycast and duplicate it from the Action Panel (Command K). Name the copy Polish, set Output Behavior to Replace Selection, then give it the alias `polish` and its key. Raycast's AI needs a paid plan.
+
+## 8. Permissions
 
 Grant these only when a command asks:
 
-- **Accessibility**: reading selected text
-- **Screen recording**: screenshots
-- **Microphone**: Raycast dictation
+- **Accessibility**: reading selected text, and typing the result
+- **Screen recording**: screenshots and sharing a window with Gemini
+- **Microphone**: dictation
 
 `mute` toggles the default microphone. Check its state before a call.
 
