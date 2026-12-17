@@ -59,7 +59,12 @@ const nameOf = (row) => row.l || row.t.replace(/^(Switch to|Open|Go to) /, '');
 const captionHtml = (keyRows, layer) => {
   const [row] = keyRows;
   if (!ONE_BOARD.includes(layer)) return escapeHtml(nameOf(row));
-  if (keyRows.every((item) => nameOf(item) === nameOf(row))) return keyRows.map(holdHtml).join('') + escapeHtml(nameOf(row));
+  if (keyRows.length === 1) return holdHtml(row) + escapeHtml(nameOf(row));
+  // One app held and double-tapped. A line in another colour colours the key from there down
+  if (keyRows.every((item) => nameOf(item) === nameOf(row))) {
+    const lines = keyRows.map((item) => `<i${item.c === row.c ? '' : ` class="wash tone-${item.c}"`}>${holdHtml(item)}</i>`);
+    return lines.join('') + escapeHtml(nameOf(row));
+  }
   return keyRows.map((item) => `<i>${holdHtml(item)} ${escapeHtml(nameOf(item))}</i>`).join('');
 };
 
@@ -77,9 +82,11 @@ const keyHtml = ([key, width, legend = key], rows, layer) => {
   const keyRows = rows.get(key) ?? [];
   const [row] = keyRows;
   const lit = litKeys(layer).includes(key);
+  const hyper = key === 'Caps' && ONE_BOARD.includes(layer) && [...rows.values()].flat().some((item) => placeOf(item).layer.startsWith('Hyper'));
   const classes = [
     'key',
     lit && 'lit',
+    hyper && 'hyper',
     legend !== key && 'wide',
     keyRows.some((item) => isChosen(item, key, layer)) && 'chosen',
     layer === OVERLAY && overlayColour(key, row),
@@ -87,6 +94,7 @@ const keyHtml = ([key, width, legend = key], rows, layer) => {
   ];
   const attributes = `class="${classes.filter(Boolean).join(' ')}" style="--u:${width}"`;
   const hint = key === 'Caps' && lit ? '<small>Hold for Hyper, tap for Escape</small>' : '';
+  if (hyper) return `<div ${attributes}><b>${escapeHtml(legend)} ✦</b><small>Hold (Hyper key)</small></div>`;
   if (!row) return `<div ${attributes}><b>${escapeHtml(legend)}</b>${hint}</div>`;
   const label = `<b>${escapeHtml(SYMBOLS[key] || legend)}${layer === OVERLAY ? overlayHoldHtml(row) : ''}</b>`;
   return [
