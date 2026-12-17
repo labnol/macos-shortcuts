@@ -78,6 +78,8 @@ const sectionHtml = (title, rows) =>
 const sections = () => {
   const term = normalize($('search').value);
   if (term) return [['Search results', searchRows(term)]];
+  if (view.context === DICTATION) return dictationSections();
+  if (view.context === AI) return aiSections();
   if (view.context === CAPTURES) return captureSections();
   if (view.context === WINDOWS) return windowSections();
   const rows = rowsIn(view.context);

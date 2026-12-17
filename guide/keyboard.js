@@ -6,18 +6,23 @@ const contextOf = (row) => (row.s === APP_REFERENCE ? row.g : EVERYWHERE);
 
 const captureSections = () => CAPTURE_TASKS.map(([title, ids]) => [title, ids.map(findRow)]);
 
+const dictationSections = () => DICTATION_TASKS.map(([title, ids]) => [title, ids.map(findRow)]);
+
+const aiSections = () => AI_TASKS.map(([title, ids]) => [title, ids.map(findRow)]);
+
 const windowSections = () => WINDOW_TASKS.map(([title, ids]) => [title, ids.map(findRow)]);
 
 const rowsIn = (context) => {
   if (context === CAPTURES) return captureSections().flatMap(([, rows]) => rows);
-  if (context === WINDOWS) return BINDINGS.filter((row) => row.g === WINDOWS);
+  if (context === AI) return aiSections().flatMap(([, rows]) => rows);
+  if ([DICTATION, WINDOWS].includes(context)) return BINDINGS.filter((row) => row.g === context);
   return BINDINGS.filter((row) => contextOf(row) === context);
 };
 
-/** A layer is what you hold or press first: "Hyper+Shift", "G >", or "" for a bare key. */
+/** A layer is what you hold or press first: "Hyper+Shift", "G >", "Double-tap", or "" for a bare key. */
 const placeOf = (row) => {
   const gesture = gestureOf(row.k);
-  if (gesture) return { key: gesture[1], layer: GESTURES };
+  if (gesture) return { key: gesture[1], layer: gesture[0] };
   const steps = row.k.split(' > ');
   const held = steps.pop().split('+');
   const key = held.pop();
@@ -33,6 +38,7 @@ const layersIn = (context) => {
     const shown = OVERLAY_SETS.map(({ layer }) => layer);
     return [[OVERLAY, rows.filter((row) => shown.includes(placeOf(row).layer))]];
   }
+  if (context === DICTATION) return [[DICTATION, rows]]; // One keyboard shows every app
   return [...Map.groupBy(rows, (row) => placeOf(row).layer)];
 };
 
@@ -43,9 +49,10 @@ const layerName = (layer) => {
 };
 
 const litKeys = (layer) => {
+  if (layer === DICTATION) return litKeys('Cmd'); // For Raycast, the only one that is not a gesture
   if (layer === OVERLAY) return OVERLAY_SETS.flatMap((set) => litKeys(set.layer));
   if (layer.endsWith(' >')) return [layer.slice(0, -2)];
-  return layer.split('+').flatMap((key) => ({ Hyper: 'Caps', Cmd: ['Cmd', 'Right Cmd'] })[key] || key);
+  return layer.split('+').flatMap((key) => ({ Hyper: 'Caps', Cmd: ['Cmd', 'Right Cmd'], Option: ['Option', 'Right Option'], Shift: ['Shift', 'Right Shift'] })[key] || key);
 };
 
 const overlayColour = (key, row) =>
@@ -64,13 +71,14 @@ const isChosen = (row, key, layer) =>
   row === view.selected || (layer === OVERLAY && view.selected && placeOf(view.selected)?.key === key);
 
 const keyHtml = ([key, width, legend = key], rows, layer) => {
-  const row = rows.get(key);
+  const found = rows.get(key) ?? [];
+  const [row] = found;
   const lit = litKeys(layer).includes(key);
   const classes = [
     'key',
     lit && 'lit',
     legend !== key && 'wide',
-    row && isChosen(row, key, layer) && 'chosen',
+    found.some((item) => isChosen(item, key, layer)) && 'chosen',
     layer === OVERLAY && overlayColour(key, row),
     layer !== OVERLAY && CATEGORIES[row?.c] && `tone-${row.c}`,
   ];
@@ -81,7 +89,7 @@ const keyHtml = ([key, width, legend = key], rows, layer) => {
   const name = row.l || row.t.replace(/^(Switch to|Open|Go to) /, '');
   return [
     `<button ${attributes} data-id="${escapeHtml(row.i)}" aria-label="${escapeHtml(`${row.k}: ${row.t}`)}">`,
-    `${label}${pictureHtml(row)}<span>${layer === GESTURES ? holdHtml(row) : ''}${escapeHtml(name)}</span></button>`,
+    `${label}${pictureHtml(row)}<span>${layer === DICTATION ? found.map(holdHtml).join('') : ''}${escapeHtml(name)}</span></button>`,
   ].join('');
 };
 
@@ -94,7 +102,7 @@ const renderDock = () => {
 
 const boardHtml = (context, layer) => {
   const [, shown] = layersIn(context).find(([name]) => name === layer);
-  const rows = new Map(shown.map((row) => [placeOf(row).key, row]));
+  const rows = Map.groupBy(shown, (row) => placeOf(row).key); // ChatGPT's key is both held and double-tapped
   return KEY_ROWS.map(
     (keys) => `<div class="keyrow">${keys.map((key) => keyHtml(key, rows, layer)).join('')}</div>`
   ).join('');
@@ -109,7 +117,7 @@ const legendHtml = () => {
 
 /** The title is for paper, where no tab shows which keyboard this is. */
 const headingHtml = (context, layer) => {
-  if (layer === OVERLAY) return '';
+  if ([OVERLAY, DICTATION].includes(layer)) return '';
   const [, shown] = layersIn(context).find(([name]) => name === layer);
   const badges = Object.entries(CATEGORIES)
     .filter(([category]) => shown.some((row) => row.c === category))
@@ -130,6 +138,10 @@ const renderBoard = () => {
   drawBoard(context, layer);
   if (layer === OVERLAY) {
     $('layers').innerHTML = legendHtml();
+    return;
+  }
+  if (layer === DICTATION) {
+    $('layers').innerHTML = `<p class="legend">${TIPS[DICTATION]}</p>`;
     return;
   }
   $('layers').innerHTML = layersIn(context)

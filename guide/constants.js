@@ -4,10 +4,15 @@ const EVERYWHERE = 'Everywhere';
 
 const CAPTURES = 'Captures';
 
-const WINDOWS = 'Windows'; // Both a page and the group its shortcuts belong to
+// Each is both a page and the group its shortcuts belong to
+const AI = 'AI';
+const DICTATION = 'Dictation';
+const WINDOWS = 'Windows';
 
 const CONTEXTS = [
   { id: EVERYWHERE, icon: 'finder' },
+  { id: DICTATION, icon: '🎙️' },
+  { id: AI, icon: '✨' },
   { id: CAPTURES, icon: 'cleanshot' },
   { id: WINDOWS, icon: '🪟' },
   { id: 'Chrome', icon: 'chrome' },
@@ -18,17 +23,32 @@ const CONTEXTS = [
 
 // Fifteen shortcuts to learn first, five a week
 const PLAN = [
-  ['Week 1', ['app.chrome', 'app.build', 'app.rex', 'app.term', 'application.claude']],
+  ['Week 1', ['app.chrome', 'app.build', 'app.rex', 'app.term', 'Apps.Option+Space']],
   ['Week 2', ['chrome.search-tabs', 'clipboard.history', 'todoist.quick-add', 'capture.save', 'gemini.speak']],
-  ['Week 3', ['rect.D', 'rect.F', 'rect.G', 'gemini.share', 'gemini.mini']],
+  ['Week 3', ['rect.D', 'rect.F', 'rect.G', 'gemini.share', 'Apps.Shift+Cmd+7']],
 ];
 
 // The Captures page, grouped by what you want to do
 const CAPTURE_TASKS = [
   ['Save or edit', ['Capture & audio.Shift+Cmd+4', 'Capture & audio.Shift+Cmd+5', 'media.snag', 'media.shot']],
   ['Record, time or scroll', ['media.rec', 'media.timer', 'media.scroll']],
-  ['Search or ask', ['siri.image', 'media.lens', 'Apps.Shift+Cmd+7', 'gemini.share']],
+  ['Search or ask', ['siri.image', 'media.lens', 'Apps.Shift+Cmd+7', 'gemini.share', 'chatgpt.area', 'chatgpt.appshot']],
   ['Copy text', ['Capture & audio.Shift+Cmd+O', 'media.ocr']],
+];
+
+// The Dictation page. Every app has its own key, so they can be compared side by side
+const DICTATION_TASKS = [
+  ['Hold to talk', ['gemini.speak', 'claude.dictate', 'chatgpt.dictate']],
+  ['Hands-free', ['dictation.toggle', 'gemini.handsfree', 'chatgpt.handsfree']],
+];
+
+// The AI page, grouped by what you want to do
+const AI_TASKS = [
+  ['Start a chat', ['Apps.Option+Space', 'gemini.mini', 'gemini.full', 'application.gpt']],
+  ['Start by voice', ['claude.voice', 'chatgpt.voice']],
+  ['Ask about the screen', ['Apps.Shift+Cmd+7', 'gemini.share', 'chatgpt.area', 'chatgpt.appshot']],
+  ['Write or edit for me', ['gemini.speak']],
+  ['Fix or polish my text', ['command.fix', 'command.polish']],
 ];
 
 const SNAP = 'Snap one window';
@@ -67,8 +87,6 @@ const OVERLAY_SETS = [
   { layer: 'Shift+Cmd', colour: 'blue', name: 'Blue keys', hold: 'Hold Shift and Command' },
 ];
 
-const GESTURES = 'Gestures'; // Layer for shortcuts made of modifier keys alone, such as "Hold fn"
-
 const MODE = { RECALL: 'recall', MATCH: 'match', ALIAS: 'alias' };
 
 const FRAME_GRID = { COLUMNS: 24, ROWS: 12 }; // Window frames in bindings.js use this grid
@@ -81,6 +99,8 @@ const SYMBOLS = {
   'Right Cmd': 'right ⌘',
   Caps: 'caps lock',
   Option: '⌥',
+  'Right Option': 'right ⌥',
+  'Right Shift': 'right ⇧',
   Control: '⌃',
   Enter: 'return',
   Delete: 'delete',
@@ -95,15 +115,15 @@ const KEY_ROWS = [
   [...'`1234567890-='].map((key) => [key, 1]).concat([['Delete', 1.5, 'delete']]),
   [['Tab', 1.5, 'tab'], ...[...'QWERTYUIOP[]\\'].map((key) => [key, 1])],
   [['Caps', 1.75, 'caps lock'], ...[..."ASDFGHJKL;'"].map((key) => [key, 1]), ['Enter', 1.75, 'return']],
-  [['Shift', 2.25, '⇧ shift'], ...[...'ZXCVBNM,./'].map((key) => [key, 1]), ['Shift', 2.25, '⇧ shift']],
+  [['Shift', 2.25, '⇧ shift'], ...[...'ZXCVBNM,./'].map((key) => [key, 1]), ['Right Shift', 2.25, '⇧ shift']],
   [
     ['fn', 1],
     ['Control', 1, '⌃ control'],
     ['Option', 1, '⌥ option'],
     ['Cmd', 1.25, '⌘ command'],
-    ['Space', 5, 'space'],
+    ['Space', 4.75, 'space'],
     ['Right Cmd', 1.25, '⌘ command'],
-    ['Option', 1, '⌥ option'],
+    ['Right Option', 1.25, '⌥ option'],
     ['Left', 1, '←'],
     ['Up', 1, '↑'],
     ['Down', 1, '↓'],
@@ -114,18 +134,26 @@ const KEY_ROWS = [
 const TIPS = {
   'Save or edit': 'Copy to paste straight away. Use Snagit for bigger edits.',
   'Record, time or scroll': '0 counts down, for menus and tooltips. ↓ scrolls down, for long pages.',
-  'Search or ask': 'Siri and Lens find similar images. Gemini answers questions.',
+  'Search or ask': 'Siri and Lens find similar images. Gemini and ChatGPT answer questions.',
   'Week 1': 'Use only these five until you stop thinking about them. If you reach for the Dock or ⌘Tab, go back and use the key.',
   'Week 2': 'Finding, saving and speaking.',
   'Week 3': 'Arrange windows, then ask Gemini about them.',
-  Gemini: 'Select text, hold fn and say “make this shorter”. Or press Hyper ⇧ K on a ticket and ask for a reply.',
+  [DICTATION]: 'Raycast, Gemini, Claude and ChatGPT, each on its own key.',
+  'Hold to talk': 'For a sentence or two. Hold the key, talk, then let go.',
+  'Hands-free': 'For anything longer. Start it, talk, then press the key again to stop.',
+  [AI]: 'Raycast fixes your words. Gemini sees your screen. Claude writes and thinks.',
+  'Fix or polish my text': 'Fix corrects mistakes and keeps your words. Polish rewrites for clarity.',
+  'Write or edit for me': 'Select text, hold fn and say what you want, such as “shorter” or “decline politely”.',
+  'Ask about the screen': 'Gemini: Hyper K for an area, add Shift for the window. ChatGPT: ⌃⌥⇧4 for an area, both ⌘ keys for the window and all its text.',
+  'Start a chat': 'Hyper and the app’s letter: J Claude, I Gemini, O ChatGPT. Add Shift to open the app.',
+  'Start by voice': 'M dictates to Claude. V talks with ChatGPT, which talks back.',
   [WINDOWS]: 'Focus a window, then hold ⌃⌥. D F G are thirds. One row up, E R T are two thirds.',
   [SNAP]: 'Focus a window, hold ⌃⌥ and press the key shown.',
   [ARRANGE]: 'Focus each app in turn and press its key.',
   Chrome: 'Hyper E finds a tab from any app. ⇧⌘A does the same inside Chrome.',
   Vimium: 'Use these outside text fields.',
   Todoist: 'Hyper N adds a task and Hyper S saves the page at once. Add Shift to say the task, or to write a note with the page.',
-  'Capture & audio': 'Double-tap right ⌘ to dictate word for word. Hold fn to have Gemini tidy what you say.',
+  'Capture & audio': 'See the Captures page for which key to use.',
   'Web & files': 'Press ⌘ Space, type the alias, then Return.',
   Development: 'Vim keys work in Normal mode. Tap Caps Lock to leave Insert mode.',
 };
