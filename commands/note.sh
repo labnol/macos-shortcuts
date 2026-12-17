@@ -1,6 +1,8 @@
 #!/bin/sh
 # @raycast.schemaVersion 1
 # @raycast.title Save with Note to Todoist Inbox
+# @raycast.author Amit Agarwal
+# @raycast.authorURL https://x.com/labnol
 # @raycast.mode silent
 # @raycast.icon 📥
 # @raycast.description Save the current Chrome page or selected text. Leave the source open.

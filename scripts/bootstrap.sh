@@ -2,7 +2,7 @@
 # Mac setup for the macOS shortcuts repository. Compatible with Apple's Bash 3.2.
 set -eu
 usage() {
-  echo 'Usage: ./bootstrap.sh [--preview | --install | --build-only] [--extras]'
+  echo 'Usage: scripts/bootstrap.sh [--preview | --install | --build-only] [--extras]'
   echo 'Preview is the default. Extras add secondary apps to preview or install.'
 }
 mode=preview
@@ -21,9 +21,9 @@ done
 if [ "$mode" = build-only ] && [ "$extras" = yes ]; then usage >&2; exit 2; fi
 fail() { printf '%s\n' "$*" >&2; exit 1; }
 [ "$(uname -s)" = Darwin ] || fail 'This setup requires macOS.'
-root=$(cd "$(dirname "$0")" && pwd -P)
+root=$(cd "$(dirname "$0")/.." && pwd -P)
 cd "$root"
-[ -f build.sh ] && [ -f bindings.js ] || fail 'Keep bootstrap.sh in your macos-shortcuts checkout.'
+[ -f scripts/build.sh ] && [ -f guide/bindings.js ] || fail 'Keep bootstrap.sh in the scripts folder of your macos-shortcuts checkout.'
 echo "Mac setup ($mode) in $root"
 if ! xcode-select -p >/dev/null 2>&1 || ! xcrun --find clang >/dev/null 2>&1; then
   echo 'Install Apple Command Line Tools with xcode-select --install and run again.'
@@ -83,7 +83,7 @@ fi
 if [ "$mode" = preview ]; then
   echo 'Planned  build three native helpers and run mocked Todoist tests'
 else
-  /bin/sh build.sh
+  /bin/sh scripts/build.sh
   for bin in capture/context capture/prompt media/utility; do
     [ -x "commands/$bin" ] || fail "Missing helper $bin"
   done
@@ -98,15 +98,15 @@ cat <<CHECK
   In Raycast add this Script Commands folder once, replacing any old registration
   $root/commands
   Set Caps Lock to Hyper (Ctrl+Option+Command), tap for Escape.
-  Use Shortcut-Studio.html to restore aliases and hotkeys.
+  Use shortcuts.html to restore aliases and hotkeys.
   Install Gmail, Helpdesk, X and YouTube as Chrome apps.
   Set Raycast dictation to a double-tap of right Command.
   Set Gemini's own shortcuts in Gemini Settings.
   Set Quick Add to Hyper N and Quick Ramble to Hyper Shift N in Todoist.
   Set Quick Chat to Hyper Shift J in Claude and Show Quick Access to Hyper 1 in 1Password.
-  Set up window layouts in Raycast (see README.md). Configure Vimium.
+  Set up window layouts in Raycast (see docs/SETUP.md). Configure Vimium.
   Grant Accessibility, screen recording and microphone access only as needed.
   Test the note preview on a public page and cancel before saving.
 CHECK
 if [ "$problems" -gt 0 ]; then fail "$problems installs failed. Resolve them and rerun --install."; fi
-if [ "$mode" = preview ]; then echo 'Preview only. Run ./bootstrap.sh --install to proceed.'; fi
+if [ "$mode" = preview ]; then echo 'Preview only. Run scripts/bootstrap.sh --install to proceed.'; fi

@@ -1,0 +1,5 @@
+#!/bin/sh
+# Rebuild the PDF and the keyboard images when the shortcuts or the guide change
+git diff --cached --quiet -- guide shortcuts.html && exit 0
+command -v node >/dev/null || { echo 'pre-commit: node is needed to rebuild the keyboard images' >&2; exit 1; }
+scripts/pdf.sh && git add cheatsheet.pdf images
