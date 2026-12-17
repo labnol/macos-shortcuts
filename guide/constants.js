@@ -81,7 +81,7 @@ const WINDOW_TASKS = [
 // Colours for the keys that open apps and tools. The names are tone classes in style.css
 const PAGE_TASKS = { [DICTATION]: DICTATION_TASKS, [AI]: AI_TASKS, [CAPTURES]: CAPTURE_TASKS, [WINDOWS]: WINDOW_TASKS };
 
-const CATEGORIES = { ai: 'AI', voice: 'Voice', search: 'Search and utilities', chat: 'Messages', code: 'Code and capture' };
+const CATEGORIES = { ai: 'AI', voice: 'Voice', handsfree: 'Hands-free', search: 'Search and utilities', chat: 'Messages', code: 'Code and capture' };
 
 const OVERLAY = 'Overlay'; // Layer that shows several modifier sets on one keyboard
 
@@ -128,9 +128,9 @@ const KEY_ROWS = [
     ['Control', 1, '⌃ control'],
     ['Option', 1, '⌥ option'],
     ['Cmd', 1.25, '⌘ command'],
-    ['Space', 4.75, 'space'],
+    ['Space', 4.5, 'space'],
     ['Right Cmd', 1.25, '⌘ command'],
-    ['Right Option', 1.25, '⌥ option'],
+    ['Right Option', 1.5, '⌥ option'],
     ['Left', 1, '←'],
     ['Up', 1, '↑'],
     ['Down', 1, '↓'],
@@ -145,7 +145,7 @@ const TIPS = {
   'Week 1': 'Use only these five until you stop thinking about them. If you reach for the Dock or ⌘Tab, go back and use the key.',
   'Week 2': 'Finding, saving and speaking.',
   'Week 3': 'Arrange windows, then ask Gemini about them.',
-  [DICTATION]: 'Raycast, Gemini, Claude and ChatGPT, each on its own key.',
+  [DICTATION]: '<span class="tone-voice">Hold to talk</span> <span class="tone-handsfree">Hands-free</span> Every app has its own keys. Hands-free keeps listening until you press the key again.',
   'Hold to talk': 'For a sentence or two. Hold the key, talk, then let go.',
   'Hands-free': 'For anything longer. Start it, talk, then press the key again to stop.',
   [AI]: '<span class="green">✦</span> Hold Caps Lock <span class="tone-ai">Type or ask</span> <span class="tone-voice">Talk</span> Raycast fixes your words. Gemini sees your screen. Claude writes and thinks.',

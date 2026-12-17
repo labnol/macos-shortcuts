@@ -23,6 +23,9 @@
   --tint: 14%;
   --warn: light-dark(#a33d12, #ff9d70);
   --key-edge: light-dark(#9ea5ae, #000);
+  --board: light-dark(#e9ebee, #34383e);
+  --key-line: light-dark(#d4d8dd, #3a3f46);
+  --key-empty: light-dark(#fdfdfe, #26292e);
 }
 
 /* Faint tints look alike on dark keys */
@@ -82,7 +85,8 @@ code { padding: 2px 7px; background: var(--cap-empty); font-family: ui-monospace
 .tone-corners { --tone: var(--amber); }
 .tone-halves { --tone: var(--pink); }
 .tone-ai { --tone: var(--violet); }
-.tone-voice { --tone: var(--cyan); }
+.tone-voice { --tone: var(--cyan); --tint: 30%; } /* Cyan is pale at the usual tint, and blends into the grey case */
+.tone-handsfree { --tone: var(--blue); --tint: 18%; }
 .tone-search { --tone: var(--blue); }
 .tone-chat { --tone: var(--pink); }
 .tone-code { --tone: var(--amber); }
@@ -115,7 +119,7 @@ code { padding: 2px 7px; background: var(--cap-empty); font-family: ui-monospace
 
 /* Keyboard */
 .scroll { overflow-x: auto; border-radius: 16px; }
-.board { min-width: 1140px; padding: 10px; border-radius: 16px; background: var(--case); display: grid; gap: 6px; }
+.board { min-width: 1140px; padding: 10px; border-radius: 16px; background: var(--board); box-shadow: inset 0 0 0 1px var(--key-line); display: grid; gap: 6px; }
 .keyrow { display: flex; gap: 6px; }
 .key {
   flex: var(--u) 1 0;
@@ -126,9 +130,10 @@ code { padding: 2px 7px; background: var(--cap-empty); font-family: ui-monospace
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  border: 0;
+  border: 1px solid var(--key-line);
   border-radius: 8px;
-  background: var(--cap-empty);
+  background: var(--key-empty);
+  box-shadow: 0 2px 0 var(--key-line);
   color: var(--soft);
   text-align: left;
   font-size: 11px;
@@ -139,9 +144,16 @@ code { padding: 2px 7px; background: var(--cap-empty); font-family: ui-monospace
 .key small { font-size: 10.5px; color: inherit; }
 /* Keys with no shortcut here step back */
 div.key:not(.lit) b { opacity: .5; }
-button.key { background: var(--cap); color: var(--ink); box-shadow: 0 2px 0 var(--key-edge); }
-button.key[class*=tone-] { background: color-mix(in srgb, var(--tone) var(--tint), var(--cap)); }
-button.key.tone-voice { --tint: 30%; } /* Cyan is pale at the usual tint, and blends into the grey case */
+button.key { isolation: isolate; background: var(--cap); color: var(--ink); }
+/* A key with two kinds of shortcut, such as hold and double-tap: the second colour runs from its line to the bottom */
+button.key:has(.wash) { overflow: hidden; }
+.key i.wash::before { content: ''; position: absolute; left: 0; right: 0; height: 100%; z-index: -1; background: color-mix(in srgb, var(--tone) var(--tint), var(--cap)); }
+button.key[class*=tone-] {
+  --rim: color-mix(in srgb, var(--tone) 40%, var(--cap));
+  border-color: var(--rim);
+  background: color-mix(in srgb, var(--tone) var(--tint), var(--cap));
+  box-shadow: 0 2px 0 var(--rim);
+}
 button.key:hover { background: var(--lit); }
 button.key:active { transform: translateY(2px); box-shadow: none; }
 .key .icon { position: absolute; top: 4px; right: 4px; width: 38px; height: 38px; }
@@ -153,6 +165,11 @@ button.key:active { transform: translateY(2px); box-shadow: none; }
 .key i { display: block; font-style: normal; white-space: nowrap; }
 .key i em { display: inline; }
 .key.lit { background: var(--lit); color: var(--led); }
+.key.lit, button.key.green { border-color: color-mix(in srgb, var(--led) 35%, var(--cap)); }
+.key.blue { border-color: color-mix(in srgb, var(--blue) 35%, var(--cap)); }
+/* Caps Lock on a one-board page, where ✦ marks the keys to press with it */
+.key.hyper { border-color: color-mix(in srgb, var(--amber) 45%, var(--cap)); background: color-mix(in srgb, var(--amber) 14%, var(--cap)); color: light-dark(#92400e, var(--amber)); }
+div.key.hyper b { opacity: 1; }
 .key.lit::after { content: ''; position: absolute; top: 8px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--led); }
 .key.chosen { outline: 3px solid var(--led); outline-offset: 0; }
 
@@ -176,6 +193,7 @@ div.key.blue::after { background: var(--blue); }
 .legend [class*=tone-] { background: color-mix(in srgb, var(--tone) var(--tint), var(--cap)); color: var(--tone); }
 .legend .tone-code { color: light-dark(#92400e, var(--amber)); } /* Amber text fails AA contrast on its light tint */
 .legend .tone-voice { color: light-dark(#155e75, var(--cyan)); } /* So does cyan */
+.legend [class*=tone-] { --tint: 14%; } /* Chips stay pale, so their text reads */
 .legend .white { border: 1px solid var(--line); background: var(--cap); }
 .legend .green { background: var(--lit); color: var(--led); }
 .legend .blue { background: var(--blue-lit); color: var(--blue); }
