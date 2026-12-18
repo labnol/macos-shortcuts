@@ -104,26 +104,42 @@ const sheetHtml = (title, legend, board, groups) =>
     '</article>',
   ].join('');
 
-const oneBoardSheetHtml = (page) => sheetHtml(page, `<p class="legend">${TIPS[page]}</p>`, boardHtml(page, page), []);
+const oneBoardSheetHtml = (page) => sheetHtml(page, `<p class="legend">${TIPS[page]}</p>`, boardHtml(page, page), pageSections(page));
+
+const KEY_ORDER = KEY_ROWS.flat().map(([key]) => key);
+
+// The keys under a keyboard, left to right and top to bottom as drawn
+const keyGroups = (shown) => [['On this keyboard', shown.toSorted((a, b) => KEY_ORDER.indexOf(placeOf(a).key) - KEY_ORDER.indexOf(placeOf(b).key))]];
+
+const hyperSheetHtml = (context) => {
+  const shown = shownIn(context, 'Hyper');
+  return sheetHtml(context, categoryLegendHtml(shown, 'Hyper'), keyboardHtml(shown, 'Hyper'), keyGroups(shown));
+};
 
 // Every Hyper Shift key in one picture, whichever page it belongs to
 const hyperShiftSheetHtml = () => {
   const shown = BINDINGS.filter((row) => row.s !== APP_REFERENCE && placeOf(row)?.layer === 'Hyper+Shift');
-  return sheetHtml('Hyper + Shift', categoryLegendHtml(shown, 'Hyper+Shift'), keyboardHtml(shown, 'Hyper+Shift'), []);
+  return sheetHtml('Hyper + Shift', categoryLegendHtml(shown, 'Hyper+Shift'), keyboardHtml(shown, 'Hyper+Shift'), keyGroups(shown));
 };
 
-// The keyboards of the other pages on paper. Their shortcuts are already in the list, except the Captures notes
+// After the keyboards, every shortcut once more, by what it is for
+const groupsSheetHtml = () =>
+  ['<article class="groups"><h2>All shortcuts by group</h2>', ...[...Map.groupBy(BINDINGS, (row) => row.g)].map(([name, rows]) => sectionHtml(name, rows)), '</article>'].join('');
+
+// The other keyboards on paper, each followed by its keys, then every shortcut by group
 const renderSheet = () => {
   const hold = '<p class="legend">Hold <span class="green">Control</span> and <span class="green">Option</span>, then press a key</p>';
   $('sheet').innerHTML = [
-    sheetHtml(ACTIONS, categoryLegendHtml(shownIn(ACTIONS, 'Hyper'), 'Hyper'), boardHtml(ACTIONS, 'Hyper'), []),
+    hyperSheetHtml(ACTIONS),
     hyperShiftSheetHtml(),
     sheetHtml('Window management', hold, boardHtml(WINDOWS, WINDOW_LAYER), pageSections(WINDOWS)),
     oneBoardSheetHtml(DICTATION),
     oneBoardSheetHtml(AI),
     sheetHtml('Screenshots and captures', legendHtml(), boardHtml(CAPTURES, OVERLAY), pageSections(CAPTURES)),
+    groupsSheetHtml(),
   ].join('');
-  for (const details of $('sheet').lastElementChild.querySelectorAll('details')) details.open = true;
+  // The Captures notes print open. Its article comes just before the groups
+  for (const details of $('sheet').lastElementChild.previousElementSibling.querySelectorAll('details')) details.open = true;
 };
 
 const showNotes = () => {

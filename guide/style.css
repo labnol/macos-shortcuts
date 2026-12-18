@@ -283,6 +283,7 @@ dialog > form { display: flex; justify-content: space-between; align-items: cent
   .board { min-width: 0; gap: 4px; padding: 6px; margin-bottom: 4mm; break-inside: avoid; }
   .keyrow { gap: 4px; }
   #sheet article { break-before: page; }
+  #sheet article.groups { break-before: auto; } /* A list, so it can start below the last keyboard's overflow */
   #sheet h2 { font-size: 15px; }
   #sheet .board { margin-bottom: 2mm; }
   #sheet .key { height: 52px; }

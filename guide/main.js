@@ -89,11 +89,11 @@ window.addEventListener('blur', () => {
   if (view.held) holdLayer('');
 });
 
-// Paper has no tabs, so print every app's shortcuts, then the Windows and Captures pages
+// Paper has no tabs, so print the Apps keyboard and its keys, then the other keyboards, then every shortcut by group
 window.addEventListener('beforeprint', () => {
   const onSheet = view.context === CAPTURES || view.layer === WINDOW_LAYER;
   if (onSheet) drawBoard(APPS, 'Hyper'); // Or it prints twice
-  renderList([...Map.groupBy(BINDINGS, (row) => row.g)]);
+  renderList(keyGroups(shownIn(APPS, 'Hyper')));
   renderSheet();
 });
 
