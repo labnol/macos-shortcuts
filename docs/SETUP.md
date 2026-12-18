@@ -44,7 +44,7 @@ Some keys are set in the app itself, not in Raycast:
 | Todoist | Hyper N | Quick Add |
 | Todoist | Hyper Shift N | Quick Ramble |
 | Claude | Hyper J, Hyper Shift M | Message Claude, dictate a new chat |
-| ChatGPT | Hyper Shift V | Voice chat |
+| ChatGPT | Hyper O, Hyper Shift V | Ask about an area, voice chat |
 | 1Password | Hyper 1 | Show Quick Access |
 | Gemini | Hyper I, Hyper Shift I, Hyper K, Hyper Shift K and the keys above | Gemini's own shortcuts |
 

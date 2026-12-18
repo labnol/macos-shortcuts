@@ -48,7 +48,7 @@ const AI_TASKS = [
   ['Start by voice', ['claude.voice', 'chatgpt.voice']],
   ['Ask about the screen', ['Apps.Shift+Cmd+7', 'gemini.share', 'chatgpt.area']],
   ['Write or edit for me', ['gemini.speak']],
-  ['Fix or polish my text', ['command.fix', 'command.polish', 'command.professional', 'command.friendly']],
+  ['Fix or polish my text', ['command.fix', 'command.polish', 'command.pro', 'command.friendly']],
 ];
 
 const ONE_BOARD = [DICTATION, AI]; // Pages drawn as one keyboard, each key marked with what to hold
