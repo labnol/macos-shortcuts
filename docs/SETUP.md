@@ -36,7 +36,7 @@ Global shortcuts use Hyper, so plain Control, Option and Command stay free for t
 | Shift Command + number or ↓ | Screenshots (step 5) |
 | Hold fn | Gemini dictation (step 7) |
 | Hold right Command | Claude dictation (step 7) |
-| Hold left Command, tap right Command | ChatGPT dictation (step 7) |
+| Hold left Command, tap right Option | ChatGPT dictation (step 7) |
 
 Some keys are set in the app itself, not in Raycast:
 
@@ -104,8 +104,8 @@ Raycast, Gemini, Claude and ChatGPT can all dictate in any app, and some share k
 | Raycast | Dictation | Command D |
 | Gemini | Hold while speaking | Hold fn |
 | Claude | Quick write → Dictate | Right Command |
-| ChatGPT | Global dictation | Left Command |
-| ChatGPT | Single-tap shortcut | Right Command |
+| ChatGPT | Global hold-to-dictate | Left Command |
+| ChatGPT | Global tap-to-dictate | Right Option |
 
 - In Claude, turn on Dictate anywhere and set the Speak and Type keys to Off, as both use right Option.
 - In Claude and ChatGPT, turn off the dictation key for their own chat box. Raycast's Command D works there.

@@ -60,13 +60,12 @@ const captionHtml = (keyRows, layer) => {
   const [row] = keyRows;
   if (!ONE_BOARD.includes(layer)) return escapeHtml(nameOf(row));
   if (keyRows.length === 1) return holdHtml(row) + escapeHtml(nameOf(row));
-  // A line in another colour, such as hands-free after hold, colours the key from there down
-  const wash = (item) => (item.c === row.c ? '' : ` class="wash tone-${item.c}"`);
-  // One app held and double-tapped
+  // One app held and double-tapped. A line in another colour colours the key from there down
   if (keyRows.every((item) => nameOf(item) === nameOf(row))) {
-    return keyRows.map((item) => `<i${wash(item)}>${holdHtml(item)}</i>`).join('') + escapeHtml(nameOf(row));
+    const lines = keyRows.map((item) => `<i${item.c === row.c ? '' : ` class="wash tone-${item.c}"`}>${holdHtml(item)}</i>`);
+    return lines.join('') + escapeHtml(nameOf(row));
   }
-  return keyRows.map((item) => `<i${wash(item)}>${holdHtml(item)} ${escapeHtml(nameOf(item))}</i>`).join('');
+  return keyRows.map((item) => `<i>${holdHtml(item)} ${escapeHtml(nameOf(item))}</i>`).join('');
 };
 
 // A short mark leaves room for the label. Sets without one show their modifiers
