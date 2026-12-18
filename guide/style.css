@@ -185,8 +185,8 @@ button.key.green:hover, button.key.blue:hover { background: var(--cap); }
 div.key.blue::after { background: var(--blue); }
 #heading { min-height: 36px; margin-bottom: 10px; } /* Keeps the board still when a layer has no legend */
 #heading h2 { display: none; }
-#heading .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-#heading .legend b { margin-right: 10px; font-weight: 400; }
+.badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.badges b { margin-right: 10px; font-weight: 400; }
 .legend { padding: 4px 0; }
 .legend span { padding: 2px 8px; border-radius: 5px; font-weight: 600; }
 .legend .blue, .legend .blue ~ .green { margin-left: 14px; }

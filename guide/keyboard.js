@@ -138,7 +138,7 @@ const categoryLegendHtml = (context, layer) => {
   if (!badges.length) return '';
   const hold = layer === 'Hyper' ? '<b>Hold <span class="green">Caps Lock</span>, then press a key</b>' : '';
   const others = shown.some((row) => !CATEGORIES[row.c]) ? '<span class="white">Everything else</span>' : '';
-  return `<p class="legend">${hold}${badges.join('')}${others}</p>`;
+  return `<p class="legend badges">${hold}${badges.join('')}${others}</p>`;
 };
 
 /** The title is for paper, where no tab shows which keyboard this is. */
