@@ -2,9 +2,13 @@
 
 My macOS keyboard shortcuts, with Raycast script commands and a printable cheatsheet.
 
-Hold Caps Lock (Hyper), then press a key to open an app or tool:
+Hold Caps Lock (Hyper), then press a key to switch to an app:
 
-![Apps and tools keyboard: hold Caps Lock, then press a key](images/apps.png)
+![Apps keyboard: hold Caps Lock, then press a key](images/apps.png)
+
+Hold Caps Lock with other keys for actions, such as search, clipboard and Lens:
+
+![Actions keyboard: hold Caps Lock, then press a key](images/actions.png)
 
 Hold Control and Option to move the active window:
 

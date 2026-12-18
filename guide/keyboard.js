@@ -1,8 +1,11 @@
 const BOARD_KEYS = new Set(KEY_ROWS.flat().map(([key]) => key));
 
-const view = { context: EVERYWHERE, layer: 'Hyper', selected: null, held: null };
+const view = { context: APPS, layer: 'Hyper', selected: null, held: null };
 
-const contextOf = (row) => (row.s === APP_REFERENCE ? row.g : EVERYWHERE);
+const contextOf = (row) => {
+  if (row.s === APP_REFERENCE) return row.g;
+  return row.g === APPS ? APPS : ACTIONS;
+};
 
 const pageSections = (page) => PAGE_TASKS[page].map(([title, ids]) => [title, ids.map(findRow)]);
 
@@ -127,9 +130,7 @@ const legendHtml = () => {
   return `<p class="legend">${sets.join(' ')} <span class="green">✦ ⇧</span> Add Shift: K shares the window, L searches with Siri, X reads a copied image</p>`;
 };
 
-/** The title is for paper, where no tab shows which keyboard this is. */
-const headingHtml = (context, layer) => {
-  if (layer === OVERLAY || ONE_BOARD.includes(layer)) return '';
+const categoryLegendHtml = (context, layer) => {
   const [, shown] = layersIn(context).find(([name]) => name === layer);
   const badges = Object.entries(CATEGORIES)
     .filter(([category]) => shown.some((row) => row.c === category))
@@ -137,7 +138,14 @@ const headingHtml = (context, layer) => {
   if (!badges.length) return '';
   const hold = layer === 'Hyper' ? '<b>Hold <span class="green">Caps Lock</span>, then press a key</b>' : '';
   const others = shown.some((row) => !CATEGORIES[row.c]) ? '<span class="white">Everything else</span>' : '';
-  return `<h2>Apps and tools</h2><p class="legend">${hold}${badges.join('')}${others}</p>`;
+  return `<p class="legend">${hold}${badges.join('')}${others}</p>`;
+};
+
+/** The title is for paper, where no tab shows which keyboard this is. */
+const headingHtml = (context, layer) => {
+  if (layer === OVERLAY || ONE_BOARD.includes(layer)) return '';
+  const legend = categoryLegendHtml(context, layer);
+  return legend && `<h2>${context}</h2>${legend}`;
 };
 
 const drawBoard = (context, layer) => {
@@ -201,7 +209,7 @@ const selectLayer = (layer) => {
 
 // Global shortcuts still work inside an app, so use them when the app has no such layer
 const holdLayer = (layer) => {
-  const context = [view.context, EVERYWHERE].find((id) => layersIn(id).some(([name]) => name === layer));
+  const context = [view.context, APPS, ACTIONS].find((id) => layersIn(id).some(([name]) => name === layer));
   view.held = layer && context ? { context, layer } : null;
   renderBoard();
 };

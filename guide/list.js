@@ -82,7 +82,7 @@ const sections = () => {
   if (PAGE_TASKS[view.context]) return pageSections(view.context);
   const rows = rowsIn(view.context);
   const groups = [...Map.groupBy(rows, (row) => row.g)];
-  if (view.context !== EVERYWHERE) return groups;
+  if (view.context !== APPS) return groups;
   return [
     ...planSections(),
     ...personalSections(),
@@ -110,6 +110,7 @@ const oneBoardSheetHtml = (page) => sheetHtml(page, `<p class="legend">${TIPS[pa
 const renderSheet = () => {
   const hold = '<p class="legend">Hold <span class="green">Control</span> and <span class="green">Option</span>, then press a key</p>';
   $('sheet').innerHTML = [
+    sheetHtml(ACTIONS, categoryLegendHtml(ACTIONS, 'Hyper'), boardHtml(ACTIONS, 'Hyper'), []),
     sheetHtml('Window management', hold, boardHtml(WINDOWS, WINDOW_LAYER), pageSections(WINDOWS)),
     oneBoardSheetHtml(DICTATION),
     oneBoardSheetHtml(AI),

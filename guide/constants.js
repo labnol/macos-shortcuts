@@ -1,6 +1,8 @@
 const APP_REFERENCE = 'App reference'; // Rows with this source only work inside their own app
 
-const EVERYWHERE = 'Everywhere';
+// The global shortcuts, split in two: switching to an app, and the actions
+const APPS = 'Apps';
+const ACTIONS = 'Actions';
 
 const CAPTURES = 'Captures';
 
@@ -10,7 +12,8 @@ const DICTATION = 'Dictation';
 const WINDOWS = 'Windows';
 
 const CONTEXTS = [
-  { id: EVERYWHERE, icon: 'finder' },
+  { id: APPS, icon: 'finder' },
+  { id: ACTIONS, icon: 'raycast' },
   { id: DICTATION, icon: '🎙️' },
   { id: AI, icon: '✨' },
   { id: CAPTURES, icon: 'cleanshot' },

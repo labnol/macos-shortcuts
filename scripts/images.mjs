@@ -15,10 +15,11 @@ const POLL_MS = 100;
 // Image name: the legend above the keyboard, then the keyboard
 const SHOTS = {
   apps: ['#heading .legend', '#board'],
-  windows: ['#sheet article:nth-child(1) .legend', '#sheet article:nth-child(1) .board'],
-  dictation: ['#sheet article:nth-child(2) .legend', '#sheet article:nth-child(2) .board'],
-  ai: ['#sheet article:nth-child(3) .legend', '#sheet article:nth-child(3) .board'],
-  captures: ['#sheet article:nth-child(4) .legend', '#sheet article:nth-child(4) .board'],
+  actions: ['#sheet article:nth-child(1) .legend', '#sheet article:nth-child(1) .board'],
+  windows: ['#sheet article:nth-child(2) .legend', '#sheet article:nth-child(2) .board'],
+  dictation: ['#sheet article:nth-child(3) .legend', '#sheet article:nth-child(3) .board'],
+  ai: ['#sheet article:nth-child(4) .legend', '#sheet article:nth-child(4) .board'],
+  captures: ['#sheet article:nth-child(5) .legend', '#sheet article:nth-child(5) .board'],
 };
 
 // Software rendering, so unchanged keys give byte-identical images
@@ -68,7 +69,7 @@ try {
   await loaded;
 
   // The same keyboards the PDF prints, with their icons decoded
-  await evaluate(`drawBoard(EVERYWHERE, 'Hyper'); renderSheet();
+  await evaluate(`drawBoard(APPS, 'Hyper'); renderSheet();
     Promise.all([...document.images].map((image) => image.decode()))`);
 
   for (const [name, [topSelector, bottomSelector]] of Object.entries(SHOTS)) {

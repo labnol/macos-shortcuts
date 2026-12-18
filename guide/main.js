@@ -43,7 +43,7 @@ $('list').onclick = ({ target }) => {
 };
 
 $('search').oninput = () => {
-  if (!$('search').value) selectContext(EVERYWHERE); // Or the last match's app would stay selected
+  if (!$('search').value) selectContext(APPS); // Or the last match's app would stay selected
   renderList();
   const [[, [first]]] = sections();
   if ($('search').value && first) selectRow(first);
@@ -92,7 +92,7 @@ window.addEventListener('blur', () => {
 // Paper has no tabs, so print every app's shortcuts, then the Windows and Captures pages
 window.addEventListener('beforeprint', () => {
   const onSheet = view.context === CAPTURES || view.layer === WINDOW_LAYER;
-  if (onSheet) drawBoard(EVERYWHERE, 'Hyper'); // Or it prints twice
+  if (onSheet) drawBoard(APPS, 'Hyper'); // Or it prints twice
   renderList([...Map.groupBy(BINDINGS, (row) => row.g)]);
   renderSheet();
 });
@@ -104,5 +104,5 @@ window.addEventListener('afterprint', () => {
 });
 
 Store.load();
-selectContext(EVERYWHERE);
+selectContext(APPS);
 renderList();
