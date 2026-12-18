@@ -30,13 +30,12 @@ Global shortcuts use Hyper, so plain Control, Option and Command stay free for t
 | --- | --- |
 | Command Space | Raycast |
 | Command D | Raycast dictation (step 7) |
-| Double-tap right Shift | Raycast Quick Fix (step 7) |
 | Control M | Menu bar search |
 | Control Option + key | Window layouts (step 4) |
 | Shift Command + number or ↓ | Screenshots (step 5) |
-| Hold fn, double-tap left Option | Gemini dictation (step 7) |
-| Hold right Shift | Claude dictation (step 7) |
-| Hold or double-tap right Option | ChatGPT dictation (step 7) |
+| Hold fn | Gemini dictation (step 7) |
+| Hold right Command | Claude dictation (step 7) |
+| Hold right Option, tap left Option | ChatGPT dictation (step 7) |
 
 Some keys are set in the app itself, not in Raycast:
 
@@ -45,7 +44,7 @@ Some keys are set in the app itself, not in Raycast:
 | Todoist | Hyper N | Quick Add |
 | Todoist | Hyper Shift N | Quick Ramble |
 | Claude | Hyper J, Hyper Shift M | Message Claude, dictate a new chat |
-| ChatGPT | Hyper Shift V | Voice chat |
+| ChatGPT | Hyper O, Hyper Shift V | Ask about an area, voice chat |
 | 1Password | Hyper 1 | Show Quick Access |
 | Gemini | Hyper I, Hyper Shift I, Hyper K, Hyper Shift K and the keys above | Gemini's own shortcuts |
 
@@ -103,33 +102,32 @@ Raycast, Gemini, Claude and ChatGPT can all dictate in any app, and some share k
 | --- | --- | --- |
 | Raycast | Dictation | Command D |
 | Gemini | Hold while speaking | Hold fn |
-| Gemini | Tap to speak | Double-tap Option (the left one) |
-| Claude | Quick write → Dictate | Right Shift |
-| ChatGPT | Global dictation | Right Option (double-tap for hands-free) |
+| Claude | Quick write → Dictate | Right Command |
+| ChatGPT | Global hold-to-dictate | Right Option |
+| ChatGPT | Global tap-to-dictate | Left Option |
 
-- In ChatGPT, leave Single-tap shortcut empty, or one tap of right Option starts dictation.
-- If a double-tap of right Option starts Gemini as well as ChatGPT, set Gemini's Tap to speak to double-tap fn.
 - In Claude, turn on Dictate anywhere and set the Speak and Type keys to Off, as both use right Option.
 - In Claude and ChatGPT, turn off the dictation key for their own chat box. Raycast's Command D works there.
 - In System Settings → Keyboard, set the 🌐 key to Do Nothing, or macOS also reacts to fn.
 
-Set the other AI keys like this. In Raycast, first move Switch to Claude to Hyper Shift J and clear the key for Switch to Gemini, or the apps will find Hyper J and Hyper I taken.
+Set the other AI keys like this. In Raycast, first move Switch to Claude to Hyper Shift J and Switch to ChatGPT to Hyper Shift O, and clear the key for Switch to Gemini, or the apps will find Hyper J, Hyper O and Hyper I taken.
 
 | App | Setting | Key |
 | --- | --- | --- |
-| Raycast | Settings → AI → Quick Fix | Double-tap right Shift |
-| Raycast | Polish (see below) | Hyper Shift P |
+| Raycast | Settings → AI → Quick Fix | Hyper Shift E |
+| Raycast | Polish (see below) | Hyper Shift D |
+| Raycast | Professional (see below) | Hyper Shift R |
+| Raycast | Friendly (see below) | Hyper Shift F |
 | Gemini | Select from screen | Hyper K |
 | Gemini | Share active window | Hyper Shift K |
-| ChatGPT | Screenshot selection to new chat | Control Option Shift 4 (its default) |
-| ChatGPT | Appshots | Both Command keys (its default) |
+| ChatGPT | Screenshot selection to new chat | Hyper O |
 | Claude | Message Claude from anywhere | Hyper J |
 | Claude | Dictate a new chat message | Hyper Shift M |
 | Gemini | Mini chat | Hyper I |
 | Gemini | Full chat | Hyper Shift I |
 | ChatGPT | Voice chat hotkey | Hyper Shift V |
 
-To make Polish, find Improve Writing in Raycast and duplicate it from the Action Panel (Command K). Name the copy Polish, set Output Behavior to Replace Selection, then give it the alias `polish` and its key. Raycast's AI needs a paid plan.
+To make Polish, find Improve Writing in Raycast and duplicate it from the Action Panel (Command K). Name the copy Polish, set Output Behavior to Replace Selection, then give it the alias `polish` and its key. Make Professional and Friendly the same way from Change Tone to Professional and Change Tone to Friendly, with the aliases `pro` and `friendly`. Raycast's AI needs a paid plan.
 
 ## 8. Permissions
 

@@ -112,7 +112,9 @@ const renderDock = () => {
 
 const boardHtml = (context, layer) => {
   const [, shown] = layersIn(context).find(([name]) => name === layer);
-  const rows = Map.groupBy(shown, (row) => placeOf(row).key); // One-board pages can put two shortcuts on a key
+  // One-board pages can put two shortcuts on a key. Hyper goes above Hyper Shift, whatever order the page lists them in
+  const hyperFirst = shown.toSorted((a, b) => placeOf(a).layer.split('+').length - placeOf(b).layer.split('+').length);
+  const rows = Map.groupBy(hyperFirst, (row) => placeOf(row).key);
   return KEY_ROWS.map(
     (keys) => `<div class="keyrow">${keys.map((key) => keyHtml(key, rows, layer)).join('')}</div>`
   ).join('');
