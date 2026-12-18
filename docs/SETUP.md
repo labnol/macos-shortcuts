@@ -121,7 +121,6 @@ Set the other AI keys like this. In Raycast, first move Switch to Claude to Hype
 | Gemini | Select from screen | Hyper K |
 | Gemini | Share active window | Hyper Shift K |
 | ChatGPT | Screenshot selection to new chat | Hyper O |
-| ChatGPT | Appshots | Both Command keys (its default) |
 | Claude | Message Claude from anywhere | Hyper J |
 | Claude | Dictate a new chat message | Hyper Shift M |
 | Gemini | Mini chat | Hyper I |

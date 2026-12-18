@@ -24,7 +24,7 @@ const decks = () => [
 
 const canPractise = (row, mode) => {
   if (mode === MODE.ALIAS) return row.a;
-  if (mode === MODE.RECALL && (gestureOf(row.k) || row.k.endsWith('Right Cmd'))) return false; // Gestures and both ⌘ keys have no letter to type
+  if (mode === MODE.RECALL && gestureOf(row.k)) return false; // Gestures have no letter to type
   return placeOf(row);
 };
 

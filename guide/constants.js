@@ -32,7 +32,7 @@ const PLAN = [
 const CAPTURE_TASKS = [
   ['Save or edit', ['Capture & audio.Shift+Cmd+4', 'Capture & audio.Shift+Cmd+5', 'media.snag', 'media.shot']],
   ['Record, time or scroll', ['media.rec', 'media.timer', 'media.scroll']],
-  ['Search or ask', ['siri.image', 'media.lens', 'Apps.Shift+Cmd+7', 'gemini.share', 'chatgpt.area', 'chatgpt.appshot']],
+  ['Search or ask', ['siri.image', 'media.lens', 'Apps.Shift+Cmd+7', 'gemini.share', 'chatgpt.area']],
   ['Copy text', ['Capture & audio.Shift+Cmd+O', 'media.ocr']],
 ];
 
@@ -46,7 +46,7 @@ const DICTATION_TASKS = [
 const AI_TASKS = [
   ['Start a chat', ['Apps.Option+Space', 'gemini.mini', 'application.gpt', 'application.claude', 'gemini.full']],
   ['Start by voice', ['claude.voice', 'chatgpt.voice']],
-  ['Ask about the screen', ['Apps.Shift+Cmd+7', 'gemini.share', 'chatgpt.area', 'chatgpt.appshot']],
+  ['Ask about the screen', ['Apps.Shift+Cmd+7', 'gemini.share', 'chatgpt.area']],
   ['Write or edit for me', ['gemini.speak']],
   ['Fix or polish my text', ['command.fix', 'command.polish', 'command.professional', 'command.friendly']],
 ];
@@ -151,7 +151,7 @@ const TIPS = {
   [AI]: '<span class="green">✦</span> Hold Caps Lock <span class="tone-ai">Type or ask</span> <span class="tone-voice">Talk</span> Raycast fixes your words. Gemini sees your screen. Claude writes and thinks.',
   'Fix or polish my text': 'Fix corrects mistakes and keeps your words. Polish rewrites for clarity. Professional and Friendly change the tone.',
   'Write or edit for me': 'Select text, hold fn and say what you want, such as “shorter” or “decline politely”.',
-  'Ask about the screen': 'Gemini: Hyper K for an area, add Shift for the window. ChatGPT: Hyper O for an area, both ⌘ keys for the window and all its text.',
+  'Ask about the screen': 'Gemini: Hyper K for an area, add Shift for the window. ChatGPT: Hyper O for an area.',
   'Start a chat': 'Hyper J messages Claude and Hyper I messages Gemini. Add Shift for their apps. Hyper Shift O opens ChatGPT, then press ⌘N.',
   'Start by voice': 'M dictates to Claude. V talks with ChatGPT, which talks back.',
   [WINDOWS]: 'Focus a window, then hold ⌃⌥. D F G are thirds. One row up, E R T are two thirds.',
