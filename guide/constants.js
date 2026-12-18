@@ -30,7 +30,7 @@ const PLAN = [
 
 // The Captures page, grouped by what you want to do
 const CAPTURE_TASKS = [
-  ['Save or edit', ['Capture & audio.Shift+Cmd+4', 'Capture & audio.Shift+Cmd+5', 'media.snag', 'media.shot']],
+  ['Save or edit', ['media.shot', 'Capture & audio.Shift+Cmd+5', 'media.snag', 'media.hud', 'Capture & audio.Shift+Cmd+4']],
   ['Record, time or scroll', ['media.rec', 'media.timer', 'media.scroll']],
   ['Search or ask', ['siri.image', 'media.lens', 'Apps.Shift+Cmd+7', 'gemini.share', 'chatgpt.area']],
   ['Copy text', ['Capture & audio.Shift+Cmd+O', 'media.ocr']],
@@ -139,8 +139,8 @@ const KEY_ROWS = [
 ];
 
 const TIPS = {
-  'Save or edit': 'Copy to paste straight away. Use Snagit for bigger edits.',
-  'Record, time or scroll': '0 counts down, for menus and tooltips. ↓ scrolls down, for long pages.',
+  'Save or edit': '1 2 3 go from a quick edit to CleanShot to Snagit. 4 does it all from one toolbar. Hyper Space copies to paste straight away.',
+  'Record, time or scroll': '5 records. 6 counts down, for menus and tooltips. ↓ scrolls down, for long pages.',
   'Search or ask': 'Siri and Lens find similar images. Gemini and ChatGPT answer questions.',
   'Week 1': 'Use only these five until you stop thinking about them. If you reach for the Dock or ⌘Tab, go back and use the key.',
   'Week 2': 'Finding, saving and speaking.',
