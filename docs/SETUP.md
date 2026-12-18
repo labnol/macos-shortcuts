@@ -115,7 +115,7 @@ Set the other AI keys like this. In Raycast, first move Switch to Claude to Hype
 | App | Setting | Key |
 | --- | --- | --- |
 | Raycast | Settings → AI → Quick Fix | Hyper Shift E |
-| Raycast | Polish (see below) | Hyper Shift P |
+| Raycast | Polish (see below) | Hyper Shift D |
 | Raycast | Professional (see below) | Hyper Shift R |
 | Raycast | Friendly (see below) | Hyper Shift F |
 | Gemini | Select from screen | Hyper K |
