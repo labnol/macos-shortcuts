@@ -117,8 +117,9 @@ const renderDock = () => {
   ).join('');
 };
 
-const boardHtml = (context, layer) => {
-  const [, shown] = layersIn(context).find(([name]) => name === layer);
+const shownIn = (context, layer) => layersIn(context).find(([name]) => name === layer)[1];
+
+const keyboardHtml = (shown, layer) => {
   // One-board pages can put two shortcuts on a key. Hyper goes above Hyper Shift, whatever order the page lists them in
   const hyperFirst = shown.toSorted((a, b) => placeOf(a).layer.split('+').length - placeOf(b).layer.split('+').length);
   const rows = Map.groupBy(hyperFirst, (row) => placeOf(row).key);
@@ -127,6 +128,8 @@ const boardHtml = (context, layer) => {
   ).join('');
 };
 
+const boardHtml = (context, layer) => keyboardHtml(shownIn(context, layer), layer);
+
 const legendHtml = () => {
   const sets = OVERLAY_SETS.map(
     ({ colour, name, hold, mark = '' }) => `<span class="${colour}">${mark} ${name}</span> ${hold}`
@@ -134,13 +137,17 @@ const legendHtml = () => {
   return `<p class="legend">${sets.join(' ')} <span class="green">✦ ⇧</span> Add Shift: K shares the window, L searches with Siri, X reads a copied image</p>`;
 };
 
-const categoryLegendHtml = (context, layer) => {
-  const [, shown] = layersIn(context).find(([name]) => name === layer);
+const HOLD_HTML = {
+  Hyper: '<b>Hold <span class="green">Caps Lock</span>, then press a key</b>',
+  'Hyper+Shift': '<b>Hold <span class="green">Caps Lock</span> and <span class="green">Shift</span>, then press a key</b>',
+};
+
+const categoryLegendHtml = (shown, layer) => {
   const badges = Object.entries(CATEGORIES)
     .filter(([category]) => shown.some((row) => row.c === category))
     .map(([category, name]) => `<span class="tone-${category}">${name}</span>`);
   if (!badges.length) return '';
-  const hold = layer === 'Hyper' ? '<b>Hold <span class="green">Caps Lock</span>, then press a key</b>' : '';
+  const hold = HOLD_HTML[layer] ?? '';
   const others = shown.some((row) => !CATEGORIES[row.c]) ? '<span class="white">Everything else</span>' : '';
   return `<p class="legend badges">${hold}${badges.join('')}${others}</p>`;
 };
@@ -148,7 +155,7 @@ const categoryLegendHtml = (context, layer) => {
 /** The title is for paper, where no tab shows which keyboard this is. */
 const headingHtml = (context, layer) => {
   if (layer === OVERLAY || ONE_BOARD.includes(layer)) return '';
-  const legend = categoryLegendHtml(context, layer);
+  const legend = categoryLegendHtml(shownIn(context, layer), layer);
   return legend && `<h2>${context}</h2>${legend}`;
 };
 

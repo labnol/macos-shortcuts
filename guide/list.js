@@ -106,11 +106,18 @@ const sheetHtml = (title, legend, board, groups) =>
 
 const oneBoardSheetHtml = (page) => sheetHtml(page, `<p class="legend">${TIPS[page]}</p>`, boardHtml(page, page), []);
 
+// Every Hyper Shift key in one picture, whichever page it belongs to
+const hyperShiftSheetHtml = () => {
+  const shown = BINDINGS.filter((row) => row.s !== APP_REFERENCE && placeOf(row)?.layer === 'Hyper+Shift');
+  return sheetHtml('Hyper + Shift', categoryLegendHtml(shown, 'Hyper+Shift'), keyboardHtml(shown, 'Hyper+Shift'), []);
+};
+
 // The keyboards of the other pages on paper. Their shortcuts are already in the list, except the Captures notes
 const renderSheet = () => {
   const hold = '<p class="legend">Hold <span class="green">Control</span> and <span class="green">Option</span>, then press a key</p>';
   $('sheet').innerHTML = [
-    sheetHtml(ACTIONS, categoryLegendHtml(ACTIONS, 'Hyper'), boardHtml(ACTIONS, 'Hyper'), []),
+    sheetHtml(ACTIONS, categoryLegendHtml(shownIn(ACTIONS, 'Hyper'), 'Hyper'), boardHtml(ACTIONS, 'Hyper'), []),
+    hyperShiftSheetHtml(),
     sheetHtml('Window management', hold, boardHtml(WINDOWS, WINDOW_LAYER), pageSections(WINDOWS)),
     oneBoardSheetHtml(DICTATION),
     oneBoardSheetHtml(AI),

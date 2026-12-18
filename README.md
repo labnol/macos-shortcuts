@@ -10,6 +10,10 @@ Hold Caps Lock with other keys for actions, such as search, clipboard and Lens:
 
 ![Actions keyboard: hold Caps Lock, then press a key](images/actions.png)
 
+Add Shift for a second set of apps and actions:
+
+![Hyper Shift keyboard: hold Caps Lock and Shift, then press a key](images/hyper-shift.png)
+
 Hold Control and Option to move the active window:
 
 ![Window management keyboard: hold Control and Option, then press a key](images/windows.png)

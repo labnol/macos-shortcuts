@@ -16,10 +16,11 @@ const POLL_MS = 100;
 const SHOTS = {
   apps: ['#heading .legend', '#board'],
   actions: ['#sheet article:nth-child(1) .legend', '#sheet article:nth-child(1) .board'],
-  windows: ['#sheet article:nth-child(2) .legend', '#sheet article:nth-child(2) .board'],
-  dictation: ['#sheet article:nth-child(3) .legend', '#sheet article:nth-child(3) .board'],
-  ai: ['#sheet article:nth-child(4) .legend', '#sheet article:nth-child(4) .board'],
-  captures: ['#sheet article:nth-child(5) .legend', '#sheet article:nth-child(5) .board'],
+  'hyper-shift': ['#sheet article:nth-child(2) .legend', '#sheet article:nth-child(2) .board'],
+  windows: ['#sheet article:nth-child(3) .legend', '#sheet article:nth-child(3) .board'],
+  dictation: ['#sheet article:nth-child(4) .legend', '#sheet article:nth-child(4) .board'],
+  ai: ['#sheet article:nth-child(5) .legend', '#sheet article:nth-child(5) .board'],
+  captures: ['#sheet article:nth-child(6) .legend', '#sheet article:nth-child(6) .board'],
 };
 
 // Software rendering, so unchanged keys give byte-identical images
