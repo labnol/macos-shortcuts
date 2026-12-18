@@ -39,7 +39,7 @@ const CAPTURE_TASKS = [
 // The Dictation page. Every app has its own key, so they can be compared side by side
 const DICTATION_TASKS = [
   ['Hold to talk', ['gemini.speak', 'claude.dictate', 'chatgpt.dictate']],
-  ['Hands-free', ['dictation.toggle', 'gemini.handsfree', 'chatgpt.handsfree']],
+  ['Hands-free', ['dictation.toggle', 'chatgpt.handsfree']],
 ];
 
 // The AI page, grouped by what you want to do

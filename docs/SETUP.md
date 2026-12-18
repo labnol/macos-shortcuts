@@ -34,7 +34,7 @@ Global shortcuts use Hyper, so plain Control, Option and Command stay free for t
 | Control M | Menu bar search |
 | Control Option + key | Window layouts (step 4) |
 | Shift Command + number or ↓ | Screenshots (step 5) |
-| Hold fn, double-tap left Option | Gemini dictation (step 7) |
+| Hold fn | Gemini dictation (step 7) |
 | Hold right Command | Claude dictation (step 7) |
 | Hold or double-tap right Option | ChatGPT dictation (step 7) |
 
@@ -103,7 +103,6 @@ Raycast, Gemini, Claude and ChatGPT can all dictate in any app, and some share k
 | --- | --- | --- |
 | Raycast | Dictation | Command D |
 | Gemini | Hold while speaking | Hold fn |
-| Gemini | Tap to speak | Double-tap Option (the left one) |
 | Claude | Quick write → Dictate | Right Command |
 | ChatGPT | Global dictation | Right Option (double-tap for hands-free) |
 
