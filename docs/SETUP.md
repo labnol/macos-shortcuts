@@ -30,7 +30,6 @@ Global shortcuts use Hyper, so plain Control, Option and Command stay free for t
 | --- | --- |
 | Command Space | Raycast |
 | Command D | Raycast dictation (step 7) |
-| Double-tap right Shift | Raycast Quick Fix (step 7) |
 | Control M | Menu bar search |
 | Control Option + key | Window layouts (step 4) |
 | Shift Command + number or ↓ | Screenshots (step 5) |
@@ -115,7 +114,7 @@ Set the other AI keys like this. In Raycast, first move Switch to Claude to Hype
 
 | App | Setting | Key |
 | --- | --- | --- |
-| Raycast | Settings → AI → Quick Fix | Double-tap right Shift |
+| Raycast | Settings → AI → Quick Fix | Hyper Shift E |
 | Raycast | Polish (see below) | Hyper Shift P |
 | Raycast | Professional (see below) | Hyper Shift R |
 | Raycast | Friendly (see below) | Hyper Shift F |
