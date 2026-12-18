@@ -29,7 +29,6 @@ Global shortcuts use Hyper, so plain Control, Option and Command stay free for t
 | Key | Does |
 | --- | --- |
 | Command Space | Raycast |
-| Command D | Raycast dictation (step 7) |
 | Control M | Menu bar search |
 | Control Option + key | Window layouts (step 4) |
 | Shift Command + number or ↓ | Screenshots (step 5) |
@@ -101,14 +100,14 @@ Raycast, Gemini, Claude and ChatGPT can all dictate in any app, and some share k
 
 | App | Setting | Key |
 | --- | --- | --- |
-| Raycast | Dictation | Command D |
+| Raycast | Dictation | Hyper A |
 | Gemini | Hold while speaking | Hold fn |
 | Claude | Quick write → Dictate | Right Command |
 | ChatGPT | Global hold-to-dictate | Right Option |
 | ChatGPT | Global tap-to-dictate | Left Option |
 
 - In Claude, turn on Dictate anywhere and set the Speak and Type keys to Off, as both use right Option.
-- In Claude and ChatGPT, turn off the dictation key for their own chat box. Raycast's Command D works there.
+- In Claude and ChatGPT, turn off the dictation key for their own chat box. Raycast's Hyper A works there.
 - In System Settings → Keyboard, set the 🌐 key to Do Nothing, or macOS also reacts to fn.
 
 Set the other AI keys like this. In Raycast, first move Switch to Claude to Hyper Shift J and Switch to ChatGPT to Hyper Shift O, and clear the key for Switch to Gemini, or the apps will find Hyper J, Hyper O and Hyper I taken.
