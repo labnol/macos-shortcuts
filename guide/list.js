@@ -111,16 +111,13 @@ const KEY_ORDER = KEY_ROWS.flat().map(([key]) => key);
 // The keys under a keyboard, left to right and top to bottom as drawn
 const keyGroups = (shown) => [['On this keyboard', shown.toSorted((a, b) => KEY_ORDER.indexOf(placeOf(a).key) - KEY_ORDER.indexOf(placeOf(b).key))]];
 
-const hyperSheetHtml = (context) => {
-  const shown = shownIn(context, 'Hyper');
-  return sheetHtml(context, categoryLegendHtml(shown, 'Hyper'), keyboardHtml(shown, 'Hyper'), keyGroups(shown));
+const appsShiftSheetHtml = () => {
+  const shown = shownIn(APPS, 'Hyper+Shift');
+  return sheetHtml('Apps with Shift', categoryLegendHtml(shown, 'Hyper+Shift'), keyboardHtml(shown, 'Hyper+Shift'), keyGroups(shown));
 };
 
-// Every Hyper Shift key in one picture, whichever page it belongs to
-const hyperShiftSheetHtml = () => {
-  const shown = BINDINGS.filter((row) => row.s !== APP_REFERENCE && placeOf(row)?.layer === 'Hyper+Shift');
-  return sheetHtml('Hyper + Shift', categoryLegendHtml(shown, 'Hyper+Shift'), keyboardHtml(shown, 'Hyper+Shift'), keyGroups(shown));
-};
+const actionsSheetHtml = () =>
+  sheetHtml(ACTIONS, `<p class="legend">${TIPS[ACTIONS]}</p>`, boardHtml(ACTIONS, ACTIONS), keyGroups(shownIn(ACTIONS, ACTIONS)));
 
 // After the keyboards, every shortcut once more, by what it is for
 const groupsSheetHtml = () =>
@@ -130,8 +127,8 @@ const groupsSheetHtml = () =>
 const renderSheet = () => {
   const hold = '<p class="legend">Hold <span class="green">Control</span> and <span class="green">Option</span>, then press a key</p>';
   $('sheet').innerHTML = [
-    hyperSheetHtml(ACTIONS),
-    hyperShiftSheetHtml(),
+    appsShiftSheetHtml(),
+    actionsSheetHtml(),
     sheetHtml('Window management', hold, boardHtml(WINDOWS, WINDOW_LAYER), pageSections(WINDOWS)),
     oneBoardSheetHtml(DICTATION),
     oneBoardSheetHtml(AI),

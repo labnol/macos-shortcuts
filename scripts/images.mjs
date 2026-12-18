@@ -15,8 +15,8 @@ const POLL_MS = 100;
 // Image name: the legend above the keyboard, then the keyboard
 const SHOTS = {
   apps: ['#heading .legend', '#board'],
-  actions: ['#sheet article:nth-child(1) .legend', '#sheet article:nth-child(1) .board'],
-  'hyper-shift': ['#sheet article:nth-child(2) .legend', '#sheet article:nth-child(2) .board'],
+  'apps-shift': ['#sheet article:nth-child(1) .legend', '#sheet article:nth-child(1) .board'],
+  actions: ['#sheet article:nth-child(2) .legend', '#sheet article:nth-child(2) .board'],
   windows: ['#sheet article:nth-child(3) .legend', '#sheet article:nth-child(3) .board'],
   dictation: ['#sheet article:nth-child(4) .legend', '#sheet article:nth-child(4) .board'],
   ai: ['#sheet article:nth-child(5) .legend', '#sheet article:nth-child(5) .board'],

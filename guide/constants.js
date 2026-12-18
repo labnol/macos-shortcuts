@@ -54,7 +54,7 @@ const AI_TASKS = [
   ['Fix or polish my text', ['command.fix', 'command.polish', 'command.pro', 'command.friendly']],
 ];
 
-const ONE_BOARD = [DICTATION, AI]; // Pages drawn as one keyboard, each key marked with what to hold
+const ONE_BOARD = [ACTIONS, DICTATION, AI]; // Pages drawn as one keyboard, each key marked with what to hold
 
 const SNAP = 'Snap one window';
 const ARRANGE = 'Arrange several windows';
@@ -151,6 +151,7 @@ const TIPS = {
   [DICTATION]: '<span class="tone-voice">Hold to talk</span> <span class="tone-handsfree">Hands-free</span> Every app has its own keys. Hands-free keeps listening until you press the key again.',
   'Hold to talk': 'For a sentence or two. Hold the key, talk, then let go.',
   'Hands-free': 'For anything longer. Start it, talk, then press the key again to stop.',
+  [ACTIONS]: '<span class="green">✦</span> Hold Caps Lock, then press a key. <span class="green">✦ ⇧</span> Add Shift for the second action on a key.',
   [AI]: '<span class="green">✦</span> Hold Caps Lock <span class="tone-ai">Type or ask</span> <span class="tone-voice">Talk</span> Raycast fixes your words. Gemini sees your screen. Claude writes and thinks.',
   'Fix or polish my text': 'Fix corrects mistakes and keeps your words. Polish rewrites for clarity. Professional and Friendly change the tone.',
   'Write or edit for me': 'Select text, hold fn and say what you want, such as “shorter” or “decline politely”.',

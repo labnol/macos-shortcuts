@@ -6,13 +6,13 @@ Hold Caps Lock (Hyper), then press a key to switch to an app:
 
 ![Apps keyboard: hold Caps Lock, then press a key](images/apps.png)
 
-Hold Caps Lock with other keys for actions, such as search, clipboard and Lens:
+Add Shift for more apps:
+
+![Apps with Shift keyboard: hold Caps Lock and Shift, then press a key](images/apps-shift.png)
+
+Hold Caps Lock with other keys for actions, such as search, clipboard and Todoist. Add Shift for the second action on a key:
 
 ![Actions keyboard: hold Caps Lock, then press a key](images/actions.png)
-
-Add Shift for a second set of apps and actions:
-
-![Hyper Shift keyboard: hold Caps Lock and Shift, then press a key](images/hyper-shift.png)
 
 Hold Control and Option to move the active window:
 
