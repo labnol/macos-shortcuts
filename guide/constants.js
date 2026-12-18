@@ -1,6 +1,8 @@
 const APP_REFERENCE = 'App reference'; // Rows with this source only work inside their own app
 
-const EVERYWHERE = 'Everywhere';
+// The global shortcuts, split in two: switching to an app, and the actions
+const APPS = 'Apps';
+const ACTIONS = 'Actions';
 
 const CAPTURES = 'Captures';
 
@@ -10,7 +12,8 @@ const DICTATION = 'Dictation';
 const WINDOWS = 'Windows';
 
 const CONTEXTS = [
-  { id: EVERYWHERE, icon: 'finder' },
+  { id: APPS, icon: 'finder' },
+  { id: ACTIONS, icon: 'raycast' },
   { id: DICTATION, icon: '🎙️' },
   { id: AI, icon: '✨' },
   { id: CAPTURES, icon: 'cleanshot' },
@@ -30,7 +33,7 @@ const PLAN = [
 
 // The Captures page, grouped by what you want to do
 const CAPTURE_TASKS = [
-  ['Save or edit', ['Capture & audio.Shift+Cmd+4', 'Capture & audio.Shift+Cmd+5', 'media.snag', 'media.shot']],
+  ['Save or edit', ['media.shot', 'Capture & audio.Shift+Cmd+5', 'media.snag', 'media.hud', 'Capture & audio.Shift+Cmd+4']],
   ['Record, time or scroll', ['media.rec', 'media.timer', 'media.scroll']],
   ['Search or ask', ['siri.image', 'media.lens', 'Apps.Shift+Cmd+7', 'gemini.share', 'chatgpt.area']],
   ['Copy text', ['Capture & audio.Shift+Cmd+O', 'media.ocr']],
@@ -51,7 +54,7 @@ const AI_TASKS = [
   ['Fix or polish my text', ['command.fix', 'command.polish', 'command.pro', 'command.friendly']],
 ];
 
-const ONE_BOARD = [DICTATION, AI]; // Pages drawn as one keyboard, each key marked with what to hold
+const ONE_BOARD = [ACTIONS, DICTATION, AI]; // Pages drawn as one keyboard, each key marked with what to hold
 
 const SNAP = 'Snap one window';
 const ARRANGE = 'Arrange several windows';
@@ -74,7 +77,7 @@ const WINDOW_MAPS = [
 // The Windows page. The first two sections are drawn as pictures
 const WINDOW_TASKS = [
   [SNAP, WINDOW_MAPS.flatMap(([, ids]) => ids)],
-  [ARRANGE, []],
+  [ARRANGE, ['layout.equal', 'layout.left', 'layout.right']],
   ['More keys', ['rect.C', 'rect.Delete', 'rect.Minus', 'rect.Equal', 'rect.O', 'rect.L', 'space.previous', 'space.next', 'rect.0']],
 ];
 
@@ -139,8 +142,8 @@ const KEY_ROWS = [
 ];
 
 const TIPS = {
-  'Save or edit': 'Copy to paste straight away. Use Snagit for bigger edits.',
-  'Record, time or scroll': '0 counts down, for menus and tooltips. ↓ scrolls down, for long pages.',
+  'Save or edit': '1 2 3 go from a quick edit to CleanShot to Snagit. 4 does it all from one toolbar. Hyper Space copies to paste straight away.',
+  'Record, time or scroll': '5 records. 6 counts down, for menus and tooltips. ↓ scrolls down, for long pages.',
   'Search or ask': 'Siri and Lens find similar images. Gemini and ChatGPT answer questions.',
   'Week 1': 'Use only these five until you stop thinking about them. If you reach for the Dock or ⌘Tab, go back and use the key.',
   'Week 2': 'Finding, saving and speaking.',
@@ -148,15 +151,16 @@ const TIPS = {
   [DICTATION]: '<span class="tone-voice">Hold to talk</span> <span class="tone-handsfree">Hands-free</span> Every app has its own keys. Hands-free keeps listening until you press the key again.',
   'Hold to talk': 'For a sentence or two. Hold the key, talk, then let go.',
   'Hands-free': 'For anything longer. Start it, talk, then press the key again to stop.',
+  [ACTIONS]: '<span class="green">✦</span> Hold Caps Lock, then press a key. <span class="green">✦ ⇧</span> Add Shift for the second action on a key.',
   [AI]: '<span class="green">✦</span> Hold Caps Lock <span class="tone-ai">Type or ask</span> <span class="tone-voice">Talk</span> Raycast fixes your words. Gemini sees your screen. Claude writes and thinks.',
   'Fix or polish my text': 'Fix corrects mistakes and keeps your words. Polish rewrites for clarity. Professional and Friendly change the tone.',
   'Write or edit for me': 'Select text, hold fn and say what you want, such as “shorter” or “decline politely”.',
   'Ask about the screen': 'Gemini: Hyper K for an area, add Shift for the window. ChatGPT: Hyper O for an area.',
   'Start a chat': 'Hyper J messages Claude and Hyper I messages Gemini. Add Shift for their apps. Hyper Shift O opens ChatGPT, then press ⌘N.',
   'Start by voice': 'M dictates to Claude. V talks with ChatGPT, which talks back.',
-  [WINDOWS]: 'Focus a window, then hold ⌃⌥. D F G are thirds. One row up, E R T are two thirds.',
+  [WINDOWS]: 'Focus a window, then hold ⌃⌥. D F G are thirds. One row up, E R T are two thirds. Z X V arrange several apps at once.',
   [SNAP]: 'Focus a window, hold ⌃⌥ and press the key shown.',
-  [ARRANGE]: 'Focus each app in turn and press its key.',
+  [ARRANGE]: 'Press the key under a layout to arrange all its apps at once. Or focus each app in turn and press its key.',
   Chrome: 'Hyper E finds a tab from any app. ⇧⌘A does the same inside Chrome.',
   Vimium: 'Use these outside text fields.',
   Todoist: 'Hyper N adds a task and Hyper S saves the page at once. Add Shift to say the task, or to write a note with the page.',
@@ -165,9 +169,9 @@ const TIPS = {
   Development: 'Vim keys work in Normal mode. Tap Caps Lock to leave Insert mode.',
 };
 
-// Window arrangements for the ultrawide: [icon, key held with Control + Option, relative width]
+// Window arrangements for the ultrawide, each a Raycast Window Layout: [icon, key held with Control + Option, relative width]
 const RECIPES = [
-  { title: 'Three equal windows', panes: [['chrome', 'D', 2], ['cursor', 'F', 2], ['rex', 'G', 2]] },
-  { title: 'Wide editor, left', panes: [['cursor', 'E', 4], ['rex', 'G', 2]] },
-  { title: 'Wide editor, right', panes: [['chrome', 'D', 2], ['cursor', 'T', 4]] },
+  { id: 'layout.equal', panes: [['chrome', 'D', 2], ['cursor', 'F', 2], ['rex', 'G', 2]] },
+  { id: 'layout.left', panes: [['cursor', 'E', 4], ['rex', 'G', 2]] },
+  { id: 'layout.right', panes: [['chrome', 'D', 2], ['cursor', 'T', 4]] },
 ];

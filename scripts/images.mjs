@@ -9,16 +9,18 @@ import { setTimeout as sleep } from 'node:timers/promises';
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const PAGE_WIDTH = 1054; // A4 landscape less the 9mm print margins, in CSS pixels
 const SCALE = 2; // Sharp on Retina screens
-const PAGE_HEIGHT = 4000; // Taller than the guide, as clips past the viewport come out misplaced
+const PAGE_HEIGHT = 8000; // Taller than the guide, as clips past the viewport come out misplaced
 const POLL_MS = 100;
 
 // Image name: the legend above the keyboard, then the keyboard
 const SHOTS = {
   apps: ['#heading .legend', '#board'],
-  windows: ['#sheet article:nth-child(1) .legend', '#sheet article:nth-child(1) .board'],
-  dictation: ['#sheet article:nth-child(2) .legend', '#sheet article:nth-child(2) .board'],
-  ai: ['#sheet article:nth-child(3) .legend', '#sheet article:nth-child(3) .board'],
-  captures: ['#sheet article:nth-child(4) .legend', '#sheet article:nth-child(4) .board'],
+  'apps-shift': ['#sheet article:nth-child(1) .legend', '#sheet article:nth-child(1) .board'],
+  actions: ['#sheet article:nth-child(2) .legend', '#sheet article:nth-child(2) .board'],
+  windows: ['#sheet article:nth-child(3) .legend', '#sheet article:nth-child(3) .board'],
+  dictation: ['#sheet article:nth-child(4) .legend', '#sheet article:nth-child(4) .board'],
+  ai: ['#sheet article:nth-child(5) .legend', '#sheet article:nth-child(5) .board'],
+  captures: ['#sheet article:nth-child(6) .legend', '#sheet article:nth-child(6) .board'],
 };
 
 // Software rendering, so unchanged keys give byte-identical images
@@ -68,7 +70,7 @@ try {
   await loaded;
 
   // The same keyboards the PDF prints, with their icons decoded
-  await evaluate(`drawBoard(EVERYWHERE, 'Hyper'); renderSheet();
+  await evaluate(`drawBoard(APPS, 'Hyper'); renderSheet();
     Promise.all([...document.images].map((image) => image.decode()))`);
 
   for (const [name, [topSelector, bottomSelector]] of Object.entries(SHOTS)) {

@@ -2,9 +2,17 @@
 
 My macOS keyboard shortcuts, with Raycast script commands and a printable cheatsheet.
 
-Hold Caps Lock (Hyper), then press a key to open an app or tool:
+Hold Caps Lock (Hyper), then press a key to switch to an app:
 
-![Apps and tools keyboard: hold Caps Lock, then press a key](images/apps.png)
+![Apps keyboard: hold Caps Lock, then press a key](images/apps.png)
+
+Add Shift for more apps:
+
+![Apps with Shift keyboard: hold Caps Lock and Shift, then press a key](images/apps-shift.png)
+
+Hold Caps Lock with other keys for actions, such as search, clipboard and Todoist. Add Shift for the second action on a key:
+
+![Actions keyboard: hold Caps Lock, then press a key](images/actions.png)
 
 Hold Control and Option to move the active window:
 
@@ -25,7 +33,7 @@ Screenshot and capture keys:
 ## Use it
 
 - Open **shortcuts.html** in Chrome. Pick an app or a set of keys, hold the real modifier keys to preview them, or press / to search.
-- Print the **[cheatsheet](cheatsheet.pdf)**. It has every app's shortcuts on 8 pages.
+- Print the **[cheatsheet](cheatsheet.pdf)**. It has every keyboard with its keys, then every shortcut by group, on 10 pages.
 - Stars and practice progress are saved in your browser only.
 
 To set up the shortcuts on your Mac, follow **[the setup guide](docs/SETUP.md)**. To change one, see [editing shortcuts](docs/EDITING.md).

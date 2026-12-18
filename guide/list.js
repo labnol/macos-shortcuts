@@ -45,9 +45,10 @@ const itemHtml = (row) => {
 };
 
 const recipesHtml = () =>
-  RECIPES.map(({ title, panes }) => {
+  RECIPES.map(({ id, panes }) => {
+    const row = findRow(id);
     const strips = panes.map(([icon, key, width]) => `<span style="flex:${width}">${iconHtml(icon)}${kbdHtml(key)}</span>`);
-    return `<figure><div class="recipe">${strips.join('')}</div><figcaption>${title}</figcaption></figure>`;
+    return `<figure><div class="recipe">${strips.join('')}</div><figcaption>${escapeHtml(row.t)} ${keysHtml(row.k)}</figcaption></figure>`;
   });
 
 const mapsHtml = () =>
@@ -81,7 +82,7 @@ const sections = () => {
   if (PAGE_TASKS[view.context]) return pageSections(view.context);
   const rows = rowsIn(view.context);
   const groups = [...Map.groupBy(rows, (row) => row.g)];
-  if (view.context !== EVERYWHERE) return groups;
+  if (view.context !== APPS) return groups;
   return [
     ...planSections(),
     ...personalSections(),
@@ -103,18 +104,37 @@ const sheetHtml = (title, legend, board, groups) =>
     '</article>',
   ].join('');
 
-const oneBoardSheetHtml = (page) => sheetHtml(page, `<p class="legend">${TIPS[page]}</p>`, boardHtml(page, page), []);
+const oneBoardSheetHtml = (page) => sheetHtml(page, `<p class="legend">${TIPS[page]}</p>`, boardHtml(page, page), pageSections(page));
 
-// The keyboards of the other pages on paper. Their shortcuts are already in the list, except the Captures notes
+// The keys under a keyboard, left to right and top to bottom as drawn
+const keyGroups = (shown) => [['On this keyboard', shown.toSorted((a, b) => KEY_ORDER.indexOf(placeOf(a).key) - KEY_ORDER.indexOf(placeOf(b).key))]];
+
+const appsShiftSheetHtml = () => {
+  const shown = shownIn(APPS, 'Hyper+Shift');
+  return sheetHtml('Apps with Shift', categoryLegendHtml(shown, 'Hyper+Shift'), keyboardHtml(shown, 'Hyper+Shift'), keyGroups(shown));
+};
+
+const actionsSheetHtml = () =>
+  sheetHtml(ACTIONS, `<p class="legend">${TIPS[ACTIONS]}</p>`, boardHtml(ACTIONS, ACTIONS), keyGroups(shownIn(ACTIONS, ACTIONS)));
+
+// After the keyboards, every shortcut once more, by what it is for
+const groupsSheetHtml = () =>
+  ['<article class="groups"><h2>All shortcuts by group</h2>', ...[...Map.groupBy(BINDINGS, (row) => row.g)].map(([name, rows]) => sectionHtml(name, rows)), '</article>'].join('');
+
+// The other keyboards on paper, each followed by its keys, then every shortcut by group
 const renderSheet = () => {
   const hold = '<p class="legend">Hold <span class="green">Control</span> and <span class="green">Option</span>, then press a key</p>';
   $('sheet').innerHTML = [
+    appsShiftSheetHtml(),
+    actionsSheetHtml(),
     sheetHtml('Window management', hold, boardHtml(WINDOWS, WINDOW_LAYER), pageSections(WINDOWS)),
     oneBoardSheetHtml(DICTATION),
     oneBoardSheetHtml(AI),
     sheetHtml('Screenshots and captures', legendHtml(), boardHtml(CAPTURES, OVERLAY), pageSections(CAPTURES)),
+    groupsSheetHtml(),
   ].join('');
-  for (const details of $('sheet').lastElementChild.querySelectorAll('details')) details.open = true;
+  // The Captures notes print open. Its article comes just before the groups
+  for (const details of $('sheet').lastElementChild.previousElementSibling.querySelectorAll('details')) details.open = true;
 };
 
 const showNotes = () => {
