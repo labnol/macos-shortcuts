@@ -48,7 +48,7 @@ const AI_TASKS = [
   ['Start by voice', ['claude.voice', 'chatgpt.voice']],
   ['Ask about the screen', ['Apps.Shift+Cmd+7', 'gemini.share', 'chatgpt.area', 'chatgpt.appshot']],
   ['Write or edit for me', ['gemini.speak']],
-  ['Fix or polish my text', ['command.fix', 'command.polish']],
+  ['Fix or polish my text', ['command.fix', 'command.polish', 'command.professional', 'command.friendly']],
 ];
 
 const ONE_BOARD = [DICTATION, AI]; // Pages drawn as one keyboard, each key marked with what to hold
@@ -149,7 +149,7 @@ const TIPS = {
   'Hold to talk': 'For a sentence or two. Hold the key, talk, then let go.',
   'Hands-free': 'For anything longer. Start it, talk, then press the key again to stop.',
   [AI]: '<span class="green">✦</span> Hold Caps Lock <span class="tone-ai">Type or ask</span> <span class="tone-voice">Talk</span> Raycast fixes your words. Gemini sees your screen. Claude writes and thinks.',
-  'Fix or polish my text': 'Fix corrects mistakes and keeps your words. Polish rewrites for clarity.',
+  'Fix or polish my text': 'Fix corrects mistakes and keeps your words. Polish rewrites for clarity. Professional and Friendly change the tone.',
   'Write or edit for me': 'Select text, hold fn and say what you want, such as “shorter” or “decline politely”.',
   'Ask about the screen': 'Gemini: Hyper K for an area, add Shift for the window. ChatGPT: ⌃⌥⇧4 for an area, both ⌘ keys for the window and all its text.',
   'Start a chat': 'Hyper J messages Claude and Hyper I messages Gemini. Add Shift for their apps. Hyper O opens ChatGPT, then press ⌘N.',

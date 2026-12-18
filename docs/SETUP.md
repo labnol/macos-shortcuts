@@ -117,6 +117,8 @@ Set the other AI keys like this. In Raycast, first move Switch to Claude to Hype
 | --- | --- | --- |
 | Raycast | Settings → AI → Quick Fix | Double-tap right Shift |
 | Raycast | Polish (see below) | Hyper Shift P |
+| Raycast | Professional (see below) | Hyper Shift R |
+| Raycast | Friendly (see below) | Hyper Shift F |
 | Gemini | Select from screen | Hyper K |
 | Gemini | Share active window | Hyper Shift K |
 | ChatGPT | Screenshot selection to new chat | Control Option Shift 4 (its default) |
@@ -127,7 +129,7 @@ Set the other AI keys like this. In Raycast, first move Switch to Claude to Hype
 | Gemini | Full chat | Hyper Shift I |
 | ChatGPT | Voice chat hotkey | Hyper Shift V |
 
-To make Polish, find Improve Writing in Raycast and duplicate it from the Action Panel (Command K). Name the copy Polish, set Output Behavior to Replace Selection, then give it the alias `polish` and its key. Raycast's AI needs a paid plan.
+To make Polish, find Improve Writing in Raycast and duplicate it from the Action Panel (Command K). Name the copy Polish, set Output Behavior to Replace Selection, then give it the alias `polish` and its key. Make Professional and Friendly the same way from Change Tone to Professional and Change Tone to Friendly, with the aliases `pro` and `friendly`. Raycast's AI needs a paid plan.
 
 ## 8. Permissions
 
