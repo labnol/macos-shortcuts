@@ -106,8 +106,6 @@ const sheetHtml = (title, legend, board, groups) =>
 
 const oneBoardSheetHtml = (page) => sheetHtml(page, `<p class="legend">${TIPS[page]}</p>`, boardHtml(page, page), pageSections(page));
 
-const KEY_ORDER = KEY_ROWS.flat().map(([key]) => key);
-
 // The keys under a keyboard, left to right and top to bottom as drawn
 const keyGroups = (shown) => [['On this keyboard', shown.toSorted((a, b) => KEY_ORDER.indexOf(placeOf(a).key) - KEY_ORDER.indexOf(placeOf(b).key))]];
 

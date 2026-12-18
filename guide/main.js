@@ -91,8 +91,7 @@ window.addEventListener('blur', () => {
 
 // Paper has no tabs, so print the Apps keyboard and its keys, then the other keyboards, then every shortcut by group
 window.addEventListener('beforeprint', () => {
-  const onSheet = view.context === CAPTURES || view.layer === WINDOW_LAYER;
-  if (onSheet) drawBoard(APPS, 'Hyper'); // Or it prints twice
+  drawBoard(APPS, 'Hyper'); // Whatever tab is open, page 1 is the Apps keyboard over its keys
   renderList(keyGroups(shownIn(APPS, 'Hyper')));
   renderSheet();
 });

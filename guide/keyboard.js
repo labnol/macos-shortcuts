@@ -1,4 +1,5 @@
-const BOARD_KEYS = new Set(KEY_ROWS.flat().map(([key]) => key));
+const KEY_ORDER = KEY_ROWS.flat().map(([key]) => key);
+const BOARD_KEYS = new Set(KEY_ORDER);
 
 const view = { context: APPS, layer: 'Hyper', selected: null, held: null };
 
@@ -38,6 +39,8 @@ const layersIn = (context) => {
     const shown = OVERLAY_SETS.map(({ layer }) => layer);
     return [[OVERLAY, rows.filter((row) => shown.includes(placeOf(row).layer))]];
   }
+  // The Actions keyboard is for Caps Lock. Its few other keys, such as ⌘ Space, stay in the lists
+  if (context === ACTIONS) return [[context, rows.filter((row) => placeOf(row).layer.startsWith('Hyper'))]];
   if (ONE_BOARD.includes(context)) return [[context, rows]];
   return [...Map.groupBy(rows, (row) => placeOf(row).layer)];
 };
@@ -165,6 +168,11 @@ const drawBoard = (context, layer) => {
 };
 
 const renderBoard = () => {
+  if (view.held?.rows) {
+    $('heading').innerHTML = categoryLegendHtml(view.held.rows, view.held.layer);
+    $('board').innerHTML = keyboardHtml(view.held.rows, view.held.layer);
+    return;
+  }
   const { context, layer } = view.held || view;
   drawBoard(context, layer);
   if (layer === OVERLAY) {
@@ -218,9 +226,13 @@ const selectLayer = (layer) => {
   renderReadout();
 };
 
-// Global shortcuts still work inside an app, so use them when the app has no such layer
+const globalRows = (layer) => BINDINGS.filter((row) => row.s !== APP_REFERENCE && placeOf(row)?.layer === layer);
+
+// Global shortcuts still work inside an app, so show them all when the app has no such layer
 const holdLayer = (layer) => {
-  const context = [view.context, APPS, ACTIONS].find((id) => layersIn(id).some(([name]) => name === layer));
-  view.held = layer && context ? { context, layer } : null;
+  const rows = globalRows(layer);
+  if (!layer) view.held = null;
+  else if (layersIn(view.context).some(([name]) => name === layer)) view.held = { context: view.context, layer };
+  else view.held = rows.length ? { layer, rows } : null;
   renderBoard();
 };
