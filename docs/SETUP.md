@@ -101,7 +101,8 @@ Raycast, Gemini, Claude and ChatGPT can all dictate in any app, and some share k
 | App | Setting | Key |
 | --- | --- | --- |
 | Raycast | Dictation | Hyper A |
-| Gemini | Hold while speaking | Hold fn |
+| Gemini | Hold while speaking keyboard shortcut | Hold fn |
+| Gemini | Tap to speak keyboard shortcut | None |
 | Claude | Quick write → Dictate | Right Command |
 | ChatGPT | Global hold-to-dictate | Right Option |
 | ChatGPT | Global tap-to-dictate | Hyper Y |
