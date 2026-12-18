@@ -2,9 +2,13 @@ const BOARD_KEYS = new Set(KEY_ROWS.flat().map(([key]) => key));
 
 const view = { context: APPS, layer: 'Hyper', selected: null, held: null };
 
+const pageOf = (row) => Object.keys(PAGE_TASKS).find((page) => PAGE_TASKS[page].some(([, ids]) => ids.includes(row.i)));
+
+// Actions holds only what no other page shows, so a key is not drawn twice
 const contextOf = (row) => {
   if (row.s === APP_REFERENCE) return row.g;
-  return row.g === APPS ? APPS : ACTIONS;
+  if (row.g === APPS) return APPS;
+  return pageOf(row) ?? ACTIONS;
 };
 
 const pageSections = (page) => PAGE_TASKS[page].map(([title, ids]) => [title, ids.map(findRow)]);
