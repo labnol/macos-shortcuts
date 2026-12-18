@@ -124,7 +124,7 @@ const legendHtml = () => {
   const sets = OVERLAY_SETS.map(
     ({ colour, name, hold, mark = '' }) => `<span class="${colour}">${mark} ${name}</span> ${hold}`
   );
-  return `<p class="legend">${sets.join(' ')} <span class="green">✦ ⇧</span> Add Shift: K shares the window, X reads a copied image</p>`;
+  return `<p class="legend">${sets.join(' ')} <span class="green">✦ ⇧</span> Add Shift: K shares the window, L searches with Siri, X reads a copied image</p>`;
 };
 
 /** The title is for paper, where no tab shows which keyboard this is. */
