@@ -19,7 +19,7 @@ const BINDINGS = [
   {"i": "quicklink.yt", "g": "Apps", "t": "Switch to YouTube", "l": "YouTube", "k": "", "a": "yt", "n": "YouTube installed as a Chrome app.", "s": "Raycast settings", "app": "YouTube", "icon": "youtube"},
   {"i": "application.todo", "g": "Todoist", "t": "Switch to Todoist", "k": "", "a": "todo", "n": "", "s": "Raycast settings", "app": "Todoist", "icon": "todoist"},
   {"i": "application.sp", "g": "Apps", "t": "Switch to Spotify", "k": "Hyper+P", "a": "sp", "n": "", "s": "Raycast settings", "app": "Spotify", "icon": "spotify"},
-  {"i": "application.pod", "g": "Apps", "t": "Switch to Podcasts", "k": "", "a": "pod", "n": "", "s": "Raycast settings", "app": "Podcasts", "icon": "podcasts"},
+  {"i": "application.pod", "g": "Apps", "t": "Switch to Podcasts", "k": "Hyper+Shift+P", "a": "pod", "n": "", "s": "Raycast settings", "app": "Podcasts", "icon": "podcasts"},
   {"i": "application.duet", "g": "Apps", "t": "Switch to Claude Duet", "k": "", "a": "duet", "n": "", "s": "Raycast settings", "app": "Claude Duet", "icon": "duet"},
   {"i": "application.bot", "g": "Apps", "t": "Switch to Grok Bot", "k": "Hyper+Shift+B", "a": "bot", "n": "", "s": "Raycast settings", "app": "Grok Bot", "icon": "grokbot"},
   {"i": "application.wb", "g": "Apps", "t": "Switch to WhatsApp Business", "l": "WA Business", "k": "Hyper+Shift+W", "a": "wb", "n": "", "s": "Raycast settings", "app": "WhatsApp Business", "icon": "wabiz", "c": "chat"},
