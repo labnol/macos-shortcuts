@@ -110,7 +110,7 @@ Raycast, Gemini, Claude and ChatGPT can all dictate in any app, and some share k
 - In Claude and ChatGPT, turn off the dictation key for their own chat box. Raycast's Command D works there.
 - In System Settings → Keyboard, set the 🌐 key to Do Nothing, or macOS also reacts to fn.
 
-Set the other AI keys like this. In Raycast, first move Switch to Claude to Hyper Shift J and clear the key for Switch to Gemini, or the apps will find Hyper J and Hyper I taken.
+Set the other AI keys like this. In Raycast, first move Switch to Claude to Hyper Shift J and Switch to ChatGPT to Hyper Shift O, and clear the key for Switch to Gemini, or the apps will find Hyper J, Hyper O and Hyper I taken.
 
 | App | Setting | Key |
 | --- | --- | --- |
@@ -120,7 +120,7 @@ Set the other AI keys like this. In Raycast, first move Switch to Claude to Hype
 | Raycast | Friendly (see below) | Hyper Shift F |
 | Gemini | Select from screen | Hyper K |
 | Gemini | Share active window | Hyper Shift K |
-| ChatGPT | Screenshot selection to new chat | Control Option Shift 4 (its default) |
+| ChatGPT | Screenshot selection to new chat | Hyper O |
 | ChatGPT | Appshots | Both Command keys (its default) |
 | Claude | Message Claude from anywhere | Hyper J |
 | Claude | Dictate a new chat message | Hyper Shift M |
