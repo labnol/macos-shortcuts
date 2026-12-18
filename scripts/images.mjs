@@ -9,7 +9,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const PAGE_WIDTH = 1054; // A4 landscape less the 9mm print margins, in CSS pixels
 const SCALE = 2; // Sharp on Retina screens
-const PAGE_HEIGHT = 4000; // Taller than the guide, as clips past the viewport come out misplaced
+const PAGE_HEIGHT = 8000; // Taller than the guide, as clips past the viewport come out misplaced
 const POLL_MS = 100;
 
 // Image name: the legend above the keyboard, then the keyboard
