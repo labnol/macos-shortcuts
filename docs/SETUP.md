@@ -108,7 +108,6 @@ Raycast, Gemini, Claude and ChatGPT can all dictate in any app, and some share k
 | ChatGPT | Global dictation | Right Option (double-tap for hands-free) |
 
 - In ChatGPT, leave Single-tap shortcut empty, or one tap of right Option starts dictation.
-- If a double-tap of right Option starts Gemini as well as ChatGPT, set Gemini's Tap to speak to double-tap fn.
 - In Claude, turn on Dictate anywhere and set the Speak and Type keys to Off, as both use right Option.
 - In Claude and ChatGPT, turn off the dictation key for their own chat box. Raycast's Command D works there.
 - In System Settings → Keyboard, set the 🌐 key to Do Nothing, or macOS also reacts to fn.
