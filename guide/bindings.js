@@ -1,7 +1,7 @@
 const BINDINGS = [
   {"i": "app.chrome", "g": "Apps", "t": "Switch to Google Chrome", "l": "Chrome", "k": "Hyper+G", "a": "chrome", "n": "Focus the last Chrome window. Use Hyper E to find an existing tab.", "s": "Raycast settings", "app": "Google Chrome", "icon": "chrome"},
-  {"i": "app.build", "g": "Apps", "t": "Switch to Grok Build (Cursor)", "l": "Grok Build", "k": "Hyper+C", "a": "build", "n": "The app is called Cursor in the Applications folder. Add Shift for VS Code.", "s": "Raycast settings", "app": "Grok Build", "icon": "cursor", "c": "ai"},
-  {"i": "app.code", "g": "Apps", "t": "Switch to Visual Studio Code", "l": "VS Code", "k": "Hyper+Shift+C", "a": "code", "n": "Focus VS Code.", "s": "Raycast settings", "app": "Visual Studio Code", "icon": "vscode", "c": "code"},
+  {"i": "app.build", "g": "Apps", "t": "Switch to Grok Build (Cursor)", "l": "Grok Build", "k": "Hyper+B", "a": "build", "n": "The app is called Cursor in the Applications folder.", "s": "Raycast settings", "app": "Grok Build", "icon": "cursor", "c": "ai"},
+  {"i": "app.code", "g": "Apps", "t": "Switch to Visual Studio Code", "l": "VS Code", "k": "Hyper+C", "a": "code", "n": "Focus VS Code.", "s": "Raycast settings", "app": "Visual Studio Code", "icon": "vscode", "c": "code"},
   {"i": "app.rex", "g": "Apps", "t": "Switch to Rex", "k": "Hyper+R", "a": "rex", "n": "Return to Rex without typing into any terminal.", "s": "Raycast settings", "app": "Rex", "icon": "rex", "c": "code"},
   {"i": "app.term", "g": "Apps", "t": "Switch to Ghostty", "k": "Hyper+T", "a": "term", "n": "", "s": "Raycast settings", "app": "Ghostty", "icon": "ghostty", "c": "code"},
   {"i": "app.zed", "g": "Apps", "t": "Switch to Zed", "k": "Hyper+Z", "a": "zed", "n": "", "s": "Raycast settings", "app": "Zed", "icon": "zed", "c": "code"},
