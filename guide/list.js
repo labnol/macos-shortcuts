@@ -45,9 +45,10 @@ const itemHtml = (row) => {
 };
 
 const recipesHtml = () =>
-  RECIPES.map(({ title, panes }) => {
+  RECIPES.map(({ id, panes }) => {
+    const row = findRow(id);
     const strips = panes.map(([icon, key, width]) => `<span style="flex:${width}">${iconHtml(icon)}${kbdHtml(key)}</span>`);
-    return `<figure><div class="recipe">${strips.join('')}</div><figcaption>${title}</figcaption></figure>`;
+    return `<figure><div class="recipe">${strips.join('')}</div><figcaption>${escapeHtml(row.t)} ${keysHtml(row.k)}</figcaption></figure>`;
   });
 
 const mapsHtml = () =>

@@ -74,7 +74,7 @@ const WINDOW_MAPS = [
 // The Windows page. The first two sections are drawn as pictures
 const WINDOW_TASKS = [
   [SNAP, WINDOW_MAPS.flatMap(([, ids]) => ids)],
-  [ARRANGE, []],
+  [ARRANGE, ['layout.equal', 'layout.left', 'layout.right']],
   ['More keys', ['rect.C', 'rect.Delete', 'rect.Minus', 'rect.Equal', 'rect.O', 'rect.L', 'space.previous', 'space.next', 'rect.0']],
 ];
 
@@ -154,9 +154,9 @@ const TIPS = {
   'Ask about the screen': 'Gemini: Hyper K for an area, add Shift for the window. ChatGPT: Hyper O for an area.',
   'Start a chat': 'Hyper J messages Claude and Hyper I messages Gemini. Add Shift for their apps. Hyper Shift O opens ChatGPT, then press ⌘N.',
   'Start by voice': 'M dictates to Claude. V talks with ChatGPT, which talks back.',
-  [WINDOWS]: 'Focus a window, then hold ⌃⌥. D F G are thirds. One row up, E R T are two thirds.',
+  [WINDOWS]: 'Focus a window, then hold ⌃⌥. D F G are thirds. One row up, E R T are two thirds. Z X V arrange several apps at once.',
   [SNAP]: 'Focus a window, hold ⌃⌥ and press the key shown.',
-  [ARRANGE]: 'Focus each app in turn and press its key.',
+  [ARRANGE]: 'Press the key under a layout to arrange all its apps at once. Or focus each app in turn and press its key.',
   Chrome: 'Hyper E finds a tab from any app. ⇧⌘A does the same inside Chrome.',
   Vimium: 'Use these outside text fields.',
   Todoist: 'Hyper N adds a task and Hyper S saves the page at once. Add Shift to say the task, or to write a note with the page.',
@@ -165,9 +165,9 @@ const TIPS = {
   Development: 'Vim keys work in Normal mode. Tap Caps Lock to leave Insert mode.',
 };
 
-// Window arrangements for the ultrawide: [icon, key held with Control + Option, relative width]
+// Window arrangements for the ultrawide, each a Raycast Window Layout: [icon, key held with Control + Option, relative width]
 const RECIPES = [
-  { title: 'Three equal windows', panes: [['chrome', 'D', 2], ['cursor', 'F', 2], ['rex', 'G', 2]] },
-  { title: 'Wide editor, left', panes: [['cursor', 'E', 4], ['rex', 'G', 2]] },
-  { title: 'Wide editor, right', panes: [['chrome', 'D', 2], ['cursor', 'T', 4]] },
+  { id: 'layout.equal', panes: [['chrome', 'D', 2], ['cursor', 'F', 2], ['rex', 'G', 2]] },
+  { id: 'layout.left', panes: [['cursor', 'E', 4], ['rex', 'G', 2]] },
+  { id: 'layout.right', panes: [['chrome', 'D', 2], ['cursor', 'T', 4]] },
 ];

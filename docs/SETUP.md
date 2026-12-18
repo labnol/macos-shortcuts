@@ -79,6 +79,14 @@ Install Gmail, Helpdesk, X and YouTube as Chrome apps (Chrome menu → Cast, sav
 
    Set the position of the columns to top left.
 
+6. Add three Window Layouts in Raycast, one for each arrangement, and give each its key (with Control Option):
+
+   | Key | Layout | Apps |
+   | --- | --- | --- |
+   | Z | Three equal windows | Chrome left third, Grok Build centre third, Rex right third |
+   | X | Wide editor, left | Grok Build left two thirds, Rex right third |
+   | V | Wide editor, right | Chrome left third, Grok Build right two thirds |
+
 ## 5. Screenshots (optional)
 
 - Install CleanShot X, Snagit and Shottr.
