@@ -23,14 +23,15 @@ const SHEET_KEY_IDS = {
   Down: 'updown',
 };
 
-const TAB_OF_CONTEXT = { [APPS]: 'apps', [ACTIONS]: 'actions', [WINDOWS]: 'windows', [DICTATION]: 'ai', [AI]: 'ai', [CAPTURES]: 'captures' };
+const TAB_OF_CONTEXT = { [APPS]: 'apps', [ACTIONS]: 'actions', [WINDOWS]: 'windows', [DICTATION]: 'dictation', [AI]: 'ai', [CAPTURES]: 'captures' };
 
 // The rows drawn on each keyboard layer
 const LAYER_ROWS = {
   apps: () => rowsIn(APPS).filter(placeOf),
   actions: () => shownIn(ACTIONS, ACTIONS),
   windows: () => rowsIn(WINDOWS).filter(placeOf),
-  ai: () => [...new Set([...rowsIn(DICTATION), ...rowsIn(AI)])].filter(placeOf),
+  ai: () => rowsIn(AI).filter(placeOf),
+  dictation: () => rowsIn(DICTATION).filter(placeOf),
   captures: () => rowsIn(CAPTURES).filter(placeOf),
 };
 
@@ -40,6 +41,9 @@ const colourOf = (row) => SHEET_COLOURS[row.c] ?? 'sys';
 const tabOf = (row) => TAB_OF_CONTEXT[contextOf(row)] ?? 'dev';
 
 const groupOf = (row) => (row.g === APPS && placeOf(row)?.layer === 'Hyper+Shift' ? 'Apps with Shift' : row.g);
+
+// The title without the verb that every app switch and link repeats
+const shortTitle = (row) => row.t.replace(/^(Switch to|Open|Go to) /, '');
 
 const keyLabel = (key) => SYMBOLS[key] || key;
 
@@ -51,15 +55,18 @@ const keysOf = (row) => {
   return row.k.split('+').map(keyLabel);
 };
 
-const itemOf = (row, cat, group) => ({ group, cat, color: colourOf(row), name: row.t, keys: keysOf(row) });
+const itemOf = (row) => ({ group: groupOf(row), cat: tabOf(row), color: colourOf(row), name: shortTitle(row), keys: keysOf(row), alias: row.a });
 
 const tabIndex = ({ cat }) => SHEET_TABS.findIndex(({ id }) => id === cat);
 
-/** @returns the cards: the weekly plan first, then every shortcut with a key in tab order, so All lists groups as the tabs do. Alias-only commands have nothing to show */
-const sheetItems = () => [
-  ...PLAN.flatMap(([week, ids]) => ids.map((id) => itemOf(findRow(id), 'quickstart', `Quick Start: ${week}`))),
-  ...BINDINGS.filter((row) => row.k).map((row) => itemOf(row, tabOf(row), groupOf(row))).toSorted((a, b) => tabIndex(a) - tabIndex(b)),
-];
+/** @returns a card per shortcut with a key, in tab order, so All lists groups as the tabs do */
+const sheetItems = () =>
+  BINDINGS.filter((row) => row.k)
+    .map(itemOf)
+    .toSorted((a, b) => tabIndex(a) - tabIndex(b));
+
+/** @returns the commands with only a Raycast alias, for the Quick Launch section */
+const sheetAliases = () => BINDINGS.filter((row) => !row.k && row.a).map((row) => ({ alias: row.a, label: shortTitle(row), color: colourOf(row) }));
 
 // ⇧ marks the Hyper Shift shortcut on a key, and a gesture says how to press it
 const markOf = (row) => {

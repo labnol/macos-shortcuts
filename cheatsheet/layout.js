@@ -2,12 +2,12 @@
 
 // Each tab shows its cards and the keyboard layer named here. In apps has no keyboard
 const SHEET_TABS = [
-  { id: 'all', label: 'All Shortcuts', layer: 'apps' },
-  { id: 'quickstart', label: 'Quick Start', layer: 'actions' },
+  { id: 'all', label: 'All', layer: 'apps' },
   { id: 'apps', label: 'Apps', layer: 'apps' },
   { id: 'actions', label: 'Actions', layer: 'actions' },
   { id: 'windows', label: 'Windows', layer: 'windows' },
-  { id: 'ai', label: 'AI & Dictation', layer: 'ai' },
+  { id: 'ai', label: 'AI', layer: 'ai' },
+  { id: 'dictation', label: 'Dictation', layer: 'dictation' },
   { id: 'captures', label: 'Captures', layer: 'captures' },
   { id: 'dev', label: 'In apps', layer: null },
 ];
@@ -52,16 +52,17 @@ const KB_LAYOUT = [
 // What to hold for each keyboard layer. mods are the KB_LAYOUT ids drawn as held
 const LAYER_INFO = {
   apps: { label: 'Apps', title: 'Apps Layer', subtitle: 'Hold Caps Lock (Hyper) + Key · Add ⇧ Shift for secondary app', mods: ['caps'] },
-  actions: { label: 'Actions', title: 'Actions & Search Layer', subtitle: 'Hold Caps Lock (Hyper) + Key · Add ⇧ Shift for second action', mods: ['caps'] },
+  actions: { label: 'Actions', title: 'Actions Layer', subtitle: 'Hold Caps Lock (Hyper) + Key · Add ⇧ Shift for second action', mods: ['caps'] },
   windows: { label: 'Windows', title: 'Window Management Layer', subtitle: 'Hold Control (⌃) + Option (⌥) + Key', mods: ['ctrl', 'lopt', 'ropt'] },
-  ai: { label: 'AI', title: 'AI & Dictation Layer', subtitle: 'Hold fn / Right ⌘ / Right ⌥ for Hold-to-Talk · Hold Caps Lock (Hyper) for chat, screen & writing', mods: ['caps'] },
-  captures: { label: 'Captures', title: 'Screenshots & Captures Layer', subtitle: '⇧⌘ + Number for screenshots · Hold Caps Lock (Hyper) for copy, Lens, & OCR', mods: ['caps', 'lshift', 'lcmd'] },
+  ai: { label: 'AI', title: 'AI Layer', subtitle: 'Hold Caps Lock (Hyper) + Key · Add ⇧ Shift for secondary action', mods: ['caps'] },
+  dictation: { label: 'Dictation', title: 'Dictation Layer', subtitle: 'Hold fn / Right ⌘ / Right ⌥ for hold-to-talk · Hyper for hands-free', mods: ['caps', 'fn', 'rcmd', 'ropt'] },
+  captures: { label: 'Captures', title: 'Captures Layer', subtitle: '⇧⌘ + Number for screenshots · Hold Caps Lock (Hyper) for copy, Lens & OCR', mods: ['caps', 'lshift', 'lcmd'] },
 };
 
 const COLOR_STYLES = {
-  ai:     { bg: 'bg-purple-50', border: 'border-purple-300', text: 'text-purple-800', dot: 'bg-cat-ai', accent: 'accent-ai' },
-  comms:  { bg: 'bg-pink-50', border: 'border-pink-300', text: 'text-pink-800', dot: 'bg-cat-comms', accent: 'accent-comms' },
-  search: { bg: 'bg-blue-50', border: 'border-blue-300', text: 'text-blue-800', dot: 'bg-cat-search', accent: 'accent-search' },
-  code:   { bg: 'bg-amber-50', border: 'border-amber-300', text: 'text-amber-900', dot: 'bg-cat-code', accent: 'accent-code' },
-  sys:    { bg: 'bg-emerald-50', border: 'border-emerald-300', text: 'text-emerald-900', dot: 'bg-cat-sys', accent: 'accent-sys' },
+  ai: { bg: 'bg-purple-50', border: 'border-purple-300', text: 'text-purple-800', accent: 'accent-ai' },
+  comms: { bg: 'bg-pink-50', border: 'border-pink-300', text: 'text-pink-800', accent: 'accent-comms' },
+  search: { bg: 'bg-blue-50', border: 'border-blue-300', text: 'text-blue-800', accent: 'accent-search' },
+  code: { bg: 'bg-amber-50', border: 'border-amber-300', text: 'text-amber-900', accent: 'accent-code' },
+  sys: { bg: 'bg-emerald-50', border: 'border-emerald-300', text: 'text-emerald-900', accent: 'accent-sys' },
 };
