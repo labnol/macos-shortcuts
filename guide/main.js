@@ -38,22 +38,15 @@ $('list').onclick = ({ target }) => {
     $('list').querySelector(`[data-star="${CSS.escape(star.dataset.star)}"]`).focus();
     return;
   }
-  const summary = target.closest('summary');
-  if (summary) selectRow(findRow(summary.parentElement.dataset.id));
+  const pick = target.closest('[data-id]');
+  if (pick) selectRow(findRow(pick.dataset.id));
 };
 
 $('search').oninput = () => {
   if (!$('search').value) selectContext(APPS); // Or the last match's app would stay selected
   renderList();
-  const [[, [first]]] = sections();
+  const first = sections()[0]?.[1][0];
   if ($('search').value && first) selectRow(first);
-};
-
-$('notes').onclick = () => {
-  const show = $('notes').getAttribute('aria-pressed') !== 'true';
-  $('notes').setAttribute('aria-pressed', show);
-  $('notes').textContent = show ? 'Hide all notes' : 'Show all notes';
-  showNotes();
 };
 
 $('print').onclick = () => print();

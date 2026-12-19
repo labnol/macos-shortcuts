@@ -57,9 +57,6 @@ const litKeys = (layer) => {
   return layer.split('+').flatMap((key) => HELD_KEYS[key] || key);
 };
 
-const overlayColour = (key, row) =>
-  OVERLAY_SETS.find(({ layer }) => (row ? placeOf(row).layer === layer : litKeys(layer).includes(key)))?.colour;
-
 // Hyper is ✦, so the keys on a one-board page have room for their labels
 const holdHtml = (row) => `<em>${(gestureOf(row.k)?.[0] || layerName(placeOf(row).layer)).replace('Hyper', '✦')}</em>`;
 
@@ -91,20 +88,18 @@ const isChosen = (row, key, layer) =>
 const keyHtml = ([key, width, legend = key], rows, layer) => {
   const keyRows = rows.get(key) ?? [];
   const [row] = keyRows;
-  const lit = litKeys(layer).includes(key);
+  // On a one-board page, ✦ marks the keys to press with Caps Lock
   const hyper = key === 'Caps' && ONE_BOARD.includes(layer) && [...rows.values()].flat().some((item) => placeOf(item).layer.startsWith('Hyper'));
+  const lit = hyper || litKeys(layer).includes(key);
   const classes = [
     'key',
     lit && 'lit',
-    hyper && 'hyper',
     legend !== key && 'wide',
     keyRows.some((item) => isChosen(item, key, layer)) && 'chosen',
-    layer === OVERLAY && overlayColour(key, row),
-    layer !== OVERLAY && CATEGORIES[row?.c] && `tone-${row.c}`,
+    CATEGORIES[row?.c] && `tone-${row.c}`,
   ];
   const attributes = `class="${classes.filter(Boolean).join(' ')}" style="--u:${width}"`;
-  const hint = key === 'Caps' && lit ? '<small>Hold for Hyper, tap for Escape</small>' : '';
-  if (hyper) return `<div ${attributes}><b>${escapeHtml(legend)} ✦</b><small>Hold (Hyper key)</small></div>`;
+  const hint = key === 'Caps' && lit ? '<small>✦ Hyper</small>' : '';
   if (!row) return `<div ${attributes}><b>${escapeHtml(legend)}</b>${hint}</div>`;
   const label = `<b>${escapeHtml(SYMBOLS[key] || legend)}${layer === OVERLAY ? overlayHoldHtml(row) : ''}</b>`;
   return [
@@ -134,15 +129,13 @@ const keyboardHtml = (shown, layer) => {
 const boardHtml = (context, layer) => keyboardHtml(shownIn(context, layer), layer);
 
 const legendHtml = () => {
-  const sets = OVERLAY_SETS.map(
-    ({ colour, name, hold, mark = '' }) => `<span class="${colour}">${mark} ${name}</span> ${hold}`
-  );
-  return `<p class="legend">${sets.join(' ')} <span class="green">✦ ⇧</span> Add Shift: K shares the window, L searches with Siri, X reads a copied image</p>`;
+  const sets = OVERLAY_SETS.map(({ layer, hold }) => `${keysHtml(layer)} ${hold}.`);
+  return `<p class="legend">${sets.join(' ')} Add ${kbdHtml('Shift')} on K, L and X for the second action.</p>`;
 };
 
 const HOLD_HTML = {
-  Hyper: '<b>Hold <span class="green">Caps Lock</span>, then press a key</b>',
-  'Hyper+Shift': '<b>Hold <span class="green">Caps Lock</span> and <span class="green">Shift</span>, then press a key</b>',
+  Hyper: `<b>Hold ${kbdHtml('Hyper')} (Caps Lock), then press a key</b>`,
+  'Hyper+Shift': `<b>Hold ${keysHtml('Hyper+Shift')}, then press a key</b>`,
 };
 
 const categoryLegendHtml = (shown, layer) => {
@@ -198,8 +191,7 @@ const renderReadout = () => {
       '<p>Choose a key to see what it does. Hold real modifier keys, such as Caps Lock, and the keyboard shows that set.</p>';
     return;
   }
-  const alias = row.a ? `<span>${row.k ? 'or ' : ''}${kbdHtml('Cmd')}${kbdHtml('Space')} ${aliasHtml(row.a)}</span>` : '';
-  $('readout').innerHTML = `${pictureHtml(row)}<strong>${escapeHtml(row.t)}</strong>${row.k ? keysHtml(row.k) : ''}${alias}<p>${escapeHtml(row.n)}</p>`;
+  $('readout').innerHTML = `${pictureHtml(row)}<strong>${escapeHtml(row.t)}</strong>${keysHtml(row.k)}`;
 };
 
 // Switches app and layer if the row is not in the current one

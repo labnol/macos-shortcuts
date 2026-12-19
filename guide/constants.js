@@ -81,17 +81,17 @@ const WINDOW_TASKS = [
   ['More keys', ['rect.C', 'rect.Delete', 'rect.Minus', 'rect.Equal', 'rect.O', 'rect.L', 'space.previous', 'space.next', 'rect.0']],
 ];
 
-// Colours for the keys that open apps and tools. The names are tone classes in style.css
 const PAGE_TASKS = { [DICTATION]: DICTATION_TASKS, [AI]: AI_TASKS, [CAPTURES]: CAPTURE_TASKS, [WINDOWS]: WINDOW_TASKS };
 
-const CATEGORIES = { ai: 'AI', voice: 'Voice', handsfree: 'Hands-free', search: 'Search and utilities', chat: 'Messages', code: 'Code and capture' };
+// The only colours on any page, each with one meaning. The names are tone classes in style.css
+const CATEGORIES = { ai: 'AI', chat: 'Messages', search: 'Search and capture', code: 'Code', system: 'System and windows' };
 
 const OVERLAY = 'Overlay'; // Layer that shows several modifier sets on one keyboard
 
-// The sets on the overlay. Colours are class names in style.css
+// The sets on the overlay. Each key there is marked with what to hold
 const OVERLAY_SETS = [
-  { layer: 'Hyper', colour: 'green', name: 'Green keys', hold: 'Hold Caps Lock', mark: '✦' },
-  { layer: 'Shift+Cmd', colour: 'blue', name: 'Blue keys', hold: 'Hold Shift and Command' },
+  { layer: 'Hyper', hold: 'Hold Caps Lock', mark: '✦' },
+  { layer: 'Shift+Cmd', hold: 'Hold Shift and Command' },
 ];
 
 const MODE = { RECALL: 'recall', MATCH: 'match', ALIAS: 'alias' };
@@ -100,8 +100,11 @@ const FRAME_GRID = { COLUMNS: 24, ROWS: 12 }; // Window frames in bindings.js us
 
 const MODIFIERS = ['Hyper', 'Control', 'Option', 'Shift', 'Cmd'];
 
-// Board keys that light up for each modifier
-const HELD_KEYS = { Hyper: 'Caps', Cmd: ['Cmd', 'Right Cmd'], Option: ['Option', 'Right Option'], Shift: ['Shift', 'Right Shift'] };
+// A modifier's badge is always its glyph and its name
+const MODIFIER_LABELS = { Hyper: '✦ Hyper', Control: '⌃ Ctrl', Option: '⌥ Opt', Shift: '⇧ Shift', Cmd: '⌘ Cmd' };
+
+// Board keys that light up for each modifier. Others light their left-hand key only, so each is marked once
+const HELD_KEYS = { Hyper: 'Caps' };
 
 const SYMBOLS = {
   Shift: '⇧',
@@ -141,32 +144,11 @@ const KEY_ROWS = [
   ],
 ];
 
+// The legend above each one-board keyboard
 const TIPS = {
-  'Save or edit': '1 2 3 go from a quick edit to CleanShot to Snagit. 4 does it all from one toolbar. Hyper Space copies to paste straight away.',
-  'Record, time or scroll': '5 records. 6 counts down, for menus and tooltips. ↓ scrolls down, for long pages.',
-  'Search or ask': 'Siri and Lens find similar images. Gemini and ChatGPT answer questions.',
-  'Week 1': 'Use only these five until you stop thinking about them. If you reach for the Dock or ⌘Tab, go back and use the key.',
-  'Week 2': 'Finding, saving and speaking.',
-  'Week 3': 'Arrange windows, then ask Gemini about them.',
-  [DICTATION]: '<span class="tone-voice">Hold to talk</span> <span class="tone-handsfree">Hands-free</span> Every app has its own keys. Hands-free keeps listening until you press the key again.',
-  'Hold to talk': 'For a sentence or two. Hold the key, talk, then let go.',
-  'Hands-free': 'For anything longer. Start it, talk, then press the key again to stop.',
-  [ACTIONS]: '<span class="green">✦</span> Hold Caps Lock, then press a key. <span class="green">✦ ⇧</span> Add Shift for the second action on a key.',
-  [AI]: '<span class="green">✦</span> Hold Caps Lock <span class="tone-ai">Type or ask</span> <span class="tone-voice">Talk</span> Raycast fixes your words. Gemini sees your screen. Claude writes and thinks.',
-  'Fix or polish my text': 'Fix corrects mistakes and keeps your words. Polish rewrites for clarity. Professional and Friendly change the tone.',
-  'Write or edit for me': 'Select text, hold fn and say what you want, such as “shorter” or “decline politely”.',
-  'Ask about the screen': 'Gemini: Hyper K for an area, add Shift for the window. ChatGPT: Hyper O for an area.',
-  'Start a chat': 'Hyper J messages Claude and Hyper I messages Gemini. Add Shift for their apps. Hyper Shift O opens ChatGPT, then press ⌘N.',
-  'Start by voice': 'M dictates to Claude. V talks with ChatGPT, which talks back.',
-  [WINDOWS]: 'Focus a window, then hold ⌃⌥. D F G are thirds. One row up, E R T are two thirds. Z X V arrange several apps at once.',
-  [SNAP]: 'Focus a window, hold ⌃⌥ and press the key shown.',
-  [ARRANGE]: 'Press the key under a layout to arrange all its apps at once. Or focus each app in turn and press its key.',
-  Chrome: 'Hyper E finds a tab from any app. ⇧⌘A does the same inside Chrome.',
-  Vimium: 'Use these outside text fields.',
-  Todoist: 'Hyper N adds a task and Hyper S saves the page at once. Add Shift to say the task, or to write a note with the page.',
-  'Capture & audio': 'See the Captures page for which key to use.',
-  'Web & files': 'Press ⌘ Space, type the alias, then Return.',
-  Development: 'Vim keys work in Normal mode. Tap Caps Lock to leave Insert mode.',
+  [DICTATION]: 'Hold a key to talk. <kbd class="mod">✦ Hyper</kbd> keys are hands-free: press once to start and again to stop.',
+  [ACTIONS]: 'Hold <kbd class="mod">✦ Hyper</kbd> (Caps Lock), then press a key. Add <kbd class="mod">⇧ Shift</kbd> for the second action on a key.',
+  [AI]: 'Hold <kbd class="mod">✦ Hyper</kbd> (Caps Lock), then press a key. Add <kbd class="mod">⇧ Shift</kbd> for the second action on a key.',
 };
 
 // Window arrangements for the ultrawide, each a Raycast Window Layout: [icon, key held with Control + Option, relative width]

@@ -17,7 +17,7 @@ Each row in bindings.js has these fields:
 | n | note |
 | s | where the key is set |
 | app, icon | app name, and a 128px PNG in guide/icons, an emoji, or initials |
-| c | colour: ai, voice, handsfree, search, chat or code (guide/constants.js), or a window group (guide/style.css) |
+| c | colour: ai, chat, search, code or system (CATEGORIES in guide/constants.js) |
 | w | window frame: x, y, width, height on a 24 × 12 grid (approximate for O, L and C) |
 | d | drawing in guide/sketches.js, for window keys with no fixed place |
 

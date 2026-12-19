@@ -1,7 +1,7 @@
 // Builds the cheatsheet's cards and keyboards from guide/bindings.js, so they follow every key change
 
 // The guide's colour categories, folded into the cheatsheet's five
-const SHEET_COLOURS = { ai: 'ai', voice: 'ai', handsfree: 'ai', chat: 'comms', search: 'search', code: 'code' };
+const SHEET_COLOURS = { ai: 'ai', chat: 'comms', search: 'search', code: 'code' };
 
 // The guide's key names, as KB_LAYOUT ids. Up and Down share one key there
 const SHEET_KEY_IDS = {
