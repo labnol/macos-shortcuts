@@ -30,23 +30,6 @@ body {
   color: #065f46;
 }
 
-.kbd-alias {
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
-  color: #475569;
-  font-size: 0.66rem;
-  font-weight: 600;
-  padding: 0.2rem 0.4rem;
-  border-radius: 9999px;
-  box-shadow: none;
-}
-
-/* Hide aliases when toggled off */
-body.hide-aliases .alias-pill,
-body.hide-aliases .alias-only-section {
-  display: none !important;
-}
-
 /* Left-edge color accent strips */
 .accent-ai { border-left: 4px solid #7c3aed; }
 .accent-comms { border-left: 4px solid #db2777; }
@@ -134,9 +117,6 @@ body.hide-aliases .alias-only-section {
   .no-print {
     display: none !important;
   }
-  .print-only {
-    display: inline-flex !important;
-  }
   header {
     position: static !important;
     box-shadow: none !important;
@@ -182,12 +162,6 @@ body.hide-aliases .alias-only-section {
   .kbd-hyper {
     border-color: #059669 !important;
     font-weight: 700 !important;
-  }
-  .kbd-alias {
-    border: 1px solid #64748b !important;
-    background: #f1f5f9 !important;
-    color: #000000 !important;
-    font-size: 6.5pt !important;
   }
   .accent-ai { border-left: 3.5px solid #7c3aed !important; }
   .accent-comms { border-left: 3.5px solid #db2777 !important; }

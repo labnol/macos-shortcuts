@@ -55,7 +55,7 @@ const keysOf = (row) => {
   return row.k.split('+').map(keyLabel);
 };
 
-const itemOf = (row) => ({ group: groupOf(row), cat: tabOf(row), color: colourOf(row), name: shortTitle(row), keys: keysOf(row), alias: row.a });
+const itemOf = (row) => ({ group: groupOf(row), cat: tabOf(row), color: colourOf(row), name: shortTitle(row), keys: keysOf(row) });
 
 const tabIndex = ({ cat }) => SHEET_TABS.findIndex(({ id }) => id === cat);
 
@@ -64,9 +64,6 @@ const sheetItems = () =>
   BINDINGS.filter((row) => row.k)
     .map(itemOf)
     .toSorted((a, b) => tabIndex(a) - tabIndex(b));
-
-/** @returns the commands with only a Raycast alias, for the Quick Launch section */
-const sheetAliases = () => BINDINGS.filter((row) => !row.k && row.a).map((row) => ({ alias: row.a, label: shortTitle(row), color: colourOf(row) }));
 
 // ⇧ marks the Hyper Shift shortcut on a key, and a gesture says how to press it
 const markOf = (row) => {
