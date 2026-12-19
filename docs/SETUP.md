@@ -15,7 +15,7 @@ scripts/bootstrap.sh --install  # install them and build the helpers
 ## 2. Raycast
 
 1. In Settings → Extensions → Script Commands, add the `commands` folder. Add only that folder, and only one copy of it.
-2. Open shortcuts.html in Chrome and assign each alias and hotkey it lists.
+2. Open shortcuts.html in Chrome and assign each hotkey it lists. The Raycast aliases are in guide/bindings.js.
 3. Recreate your own web links and folder shortcuts privately.
 
 Keep the folder layout as it is. `keys` finds the guide through it.

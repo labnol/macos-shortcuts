@@ -47,8 +47,10 @@ const pictureHtml = (row) => {
   return row.d ? sketchHtml(row.d) : iconHtml(row.icon);
 };
 
-const kbdHtml = (key) =>
-  `<kbd${key === 'Hyper' ? ' class="hyper"' : ''} title="${escapeHtml(key)}">${escapeHtml(SYMBOLS[key] || key)}</kbd>`;
+const kbdHtml = (key) => {
+  if (MODIFIER_LABELS[key]) return `<kbd class="mod">${MODIFIER_LABELS[key]}</kbd>`;
+  return `<kbd title="${escapeHtml(key)}">${escapeHtml(SYMBOLS[key] || key)}</kbd>`;
+};
 
 /** Splits "Double-tap Option" into [gesture, key]. Returns null for ordinary shortcuts. */
 const gestureOf = (shortcut) => shortcut.match(/^(Hold|Tap|Double-tap) (.+)$/)?.slice(1) ?? null;

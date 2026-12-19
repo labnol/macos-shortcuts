@@ -26,19 +26,11 @@ const searchRows = (term) => {
   }).toSorted((a, b) => rank(a) - rank(b));
 };
 
-const noteFor = (row) => {
-  if (row.n) return row.n;
-  if (row.s === APP_REFERENCE) return `Use this in ${row.app}.`;
-  return row.a ? `Or open Raycast, type ${row.a} and press Return.` : 'Works in any app.';
-};
-
 const itemHtml = (row) => {
   const starred = Store.stars.includes(row.i);
-  const alias = row.a ? aliasHtml(row.a) : '';
   return [
     '<div class="item">',
-    `<details data-id="${escapeHtml(row.i)}"><summary>${pictureHtml(row)}<span>${escapeHtml(row.t)}</span>${alias}${row.k ? keysHtml(row.k) : ''}</summary>`,
-    `<p>${escapeHtml(noteFor(row))}</p></details>`,
+    `<button class="pick" data-id="${escapeHtml(row.i)}">${pictureHtml(row)}<span>${escapeHtml(row.t)}</span>${keysHtml(row.k)}</button>`,
     `<button class="star" data-star="${escapeHtml(row.i)}" aria-label="Star ${escapeHtml(row.t)}" aria-pressed="${starred}">${starred ? '★' : '☆'}</button>`,
     '</div>',
   ].join('');
@@ -72,11 +64,14 @@ const personalSections = () => [
 
 const sectionHtml = (title, rows) =>
   [
-    `<section><header><h2>${escapeHtml(title)}</h2>${TIPS[title] ? `<p>${TIPS[title]}</p>` : ''}</header><div>`,
+    `<section><header><h2>${escapeHtml(title)}</h2></header><div>`,
     `${bodyHtml(title, rows)}</div></section>`,
   ].join('');
 
-const sections = () => {
+// The guide shows no aliases, so a shortcut without keys has nothing to show
+const withKeys = (groups) => groups.map(([title, rows]) => [title, rows.filter((row) => row.k)]).filter(([, rows]) => rows.length);
+
+const allSections = () => {
   const term = normalize($('search').value);
   if (term) return [['Search results', searchRows(term)]];
   if (PAGE_TASKS[view.context]) return pageSections(view.context);
@@ -87,14 +82,15 @@ const sections = () => {
     ...planSections(),
     ...personalSections(),
     ...groups,
-  ].filter(([, items]) => items.length);
+  ];
 };
 
+const sections = () => withKeys(allSections());
+
 const renderList = (groups = sections()) => {
-  $('list').innerHTML = groups[0][1].length
+  $('list').innerHTML = groups.length
     ? groups.map(([title, rows]) => sectionHtml(title, rows)).join('')
-    : '<p class="empty">No shortcut matches. Try an app name, an action such as “tab”, or an alias.</p>';
-  showNotes();
+    : '<p class="empty">No shortcut matches. Try an app name or an action such as “tab”.</p>';
 };
 
 const sheetHtml = (title, legend, board, groups) =>
@@ -119,11 +115,15 @@ const actionsSheetHtml = () =>
 
 // After the keyboards, every shortcut once more, by what it is for
 const groupsSheetHtml = () =>
-  ['<article class="groups"><h2>All shortcuts by group</h2>', ...[...Map.groupBy(BINDINGS, (row) => row.g)].map(([name, rows]) => sectionHtml(name, rows)), '</article>'].join('');
+  [
+    '<article><h2>All shortcuts by group</h2>',
+    ...withKeys([...Map.groupBy(BINDINGS, (row) => row.g)]).map(([name, rows]) => sectionHtml(name, rows)),
+    '</article>',
+  ].join('');
 
 // The other keyboards on paper, each followed by its keys, then every shortcut by group
 const renderSheet = () => {
-  const hold = '<p class="legend">Hold <span class="green">Control</span> and <span class="green">Option</span>, then press a key</p>';
+  const hold = `<p class="legend">Hold ${keysHtml(WINDOW_LAYER)}, then press a key</p>`;
   $('sheet').innerHTML = [
     appsShiftSheetHtml(),
     actionsSheetHtml(),
@@ -133,11 +133,5 @@ const renderSheet = () => {
     sheetHtml('Screenshots and captures', legendHtml(), boardHtml(CAPTURES, OVERLAY), pageSections(CAPTURES)),
     groupsSheetHtml(),
   ].join('');
-  // The Captures notes print open. Its article comes just before the groups
-  for (const details of $('sheet').lastElementChild.previousElementSibling.querySelectorAll('details')) details.open = true;
 };
 
-const showNotes = () => {
-  const open = $('notes').getAttribute('aria-pressed') === 'true';
-  for (const details of $('list').querySelectorAll('details')) details.open = open;
-};

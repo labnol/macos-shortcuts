@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mac &amp; Raycast Shortcut Cheat Sheet</title>
+  <!-- Load Inter & JetBrains Mono for crisp UI and keycap legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="cheatsheet/tailwind.js"></script>
+  <link rel="stylesheet" href="cheatsheet/style.css">
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-2">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight text-slate-900">
+            Mac &amp; Raycast Shortcut Cheat Sheet
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-600 mt-0.5">
+            <span class="kbd kbd-hyper text-[10px] py-0.5">Caps Lock</span> Hold = <strong>Hyper</strong>, Tap = <span class="kbd text-[10px] py-0.5">Esc</span>
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 no-print">
+          <div class="relative flex-1 sm:w-56">
+            <svg class="w-4 h-4 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search key or app..."
+              class="w-full pl-8 pr-7 py-1.5 text-sm bg-slate-100 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 focus:bg-white transition"
+            />
+            <button
+              id="clearSearch"
+              class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-0.5 text-xs"
+              title="Clear search"
+            >&#10005;</button>
+          </div>
+
+
+          <button
+            id="printButton"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 active:scale-[0.98] rounded-lg shadow-sm transition whitespace-nowrap"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/>
+            </svg>
+            <span class="hidden sm:inline">Print</span>
+          </button>
+        </div>
+      </div>
+
+      <nav id="tabsContainer" class="flex items-center gap-1.5 mt-2.5 overflow-x-auto no-scrollbar pb-0.5 no-print" aria-label="Categories"></nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 flex-1">
+
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-medium text-slate-600 mb-4 pb-2.5 border-b border-slate-200/80">
+      <span class="font-bold text-slate-400 uppercase tracking-wider text-[10px]">Legend:</span>
+      <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-cat-ai"></span>AI &amp; Dictation</span>
+      <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-cat-comms"></span>Comms / Apps</span>
+      <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-cat-search"></span>Search / Capture</span>
+      <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-cat-code"></span>Coding / Dev</span>
+      <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-cat-sys"></span>System / Windows</span>
+    </div>
+
+    <section id="keyboardSection" class="hidden md:block mb-5 no-print">
+      <div class="flex items-center justify-between mb-2">
+        <div class="flex items-baseline gap-2">
+          <h2 id="keyboardTitle" class="text-xs font-bold text-slate-800 uppercase tracking-wider">Keyboard Layer</h2>
+          <span id="keyboardSubtitle" class="text-[11px] text-slate-500"></span>
+        </div>
+        <div id="layerSwitchers" class="flex items-center gap-0.5 bg-slate-200/80 p-0.5 rounded-lg"></div>
+      </div>
+      <div id="keyboardMount" class="kb-shell select-none"></div>
+    </section>
+
+    <div id="contentMount" class="space-y-5"></div>
+
+    <div id="emptyState" class="hidden text-center py-12">
+      <p class="text-base font-semibold text-slate-700">No shortcuts match your search</p>
+      <p class="text-xs text-slate-500 mt-1">Try an app name or a key (e.g. <span class="kbd">E</span>).</p>
+    </div>
+  </main>
+
+  <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-3 border-t border-slate-200 text-[11px] text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-1 no-print">
+    <span>Optimized for Desktop, Tablet, Mobile &amp; A4 / US Letter Landscape Print.</span>
+  </footer>
+
+  <!-- Plain scripts in order, as in shortcuts.html. The keys come from guide/bindings.js -->
+  <script src="guide/bindings.js"></script>
+  <script src="guide/constants.js"></script>
+  <script src="guide/render.js"></script>
+  <script src="guide/keyboard.js"></script>
+  <script src="cheatsheet/layout.js"></script>
+  <script src="cheatsheet/data.js"></script>
+  <script src="cheatsheet/app.js"></script>
+</body>
+</html>
