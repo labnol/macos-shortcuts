@@ -33,6 +33,7 @@ Screenshot and capture keys:
 ## Use it
 
 - Open **shortcuts.html** in Chrome. Pick an app or a set of keys, hold the real modifier keys to preview them, or press / to search.
+- Open **cheatsheet.html** for a one-page cheatsheet with a keyboard per layer, shortcut cards and search. It loads Tailwind and fonts from the web.
 - Print the **[cheatsheet](cheatsheet.pdf)**. It has every keyboard with its keys, then every shortcut by group, on 10 pages.
 - Stars and practice progress are saved in your browser only.
 

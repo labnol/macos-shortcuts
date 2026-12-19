@@ -1,7 +1,7 @@
 # Change a shortcut
 
 1. Edit **guide/bindings.js**. It's a reference for setting keys by hand, not a Raycast import.
-2. Commit. A pre-commit hook rebuilds the PDF and the keyboard pictures in images/. Turn it on once with `git config core.hooksPath .githooks`, or run `scripts/pdf.sh` yourself. Both need Node 22 or later and Google Chrome.
+2. Commit. A pre-commit hook rebuilds the PDF and the keyboard pictures in images/. shortcuts.html and cheatsheet.html read bindings.js directly, so they need no rebuild. Turn it on once with `git config core.hooksPath .githooks`, or run `scripts/pdf.sh` yourself. Both need Node 22 or later and Google Chrome.
 3. After changing the Objective-C helpers, run `scripts/build.sh`. It compiles them and runs the capture tests.
 
 Each row in bindings.js has these fields:

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mac &amp; Hyper Key Cheat Sheet</title>
+  <!-- Load Inter and JetBrains Mono for crisp UI & keycap typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="cheatsheet/tailwind.js"></script>
+  <link rel="stylesheet" href="cheatsheet/style.css">
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-2">
+      <!-- Top Title Row -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
+            Mac &amp; Hyper Key Cheat Sheet
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+            Hold <span class="kbd kbd-hyper text-[11px] py-0.5">Caps Lock</span> for <strong class="text-emerald-700">Hyper</strong> (tap for <span class="kbd text-[11px] py-0.5">Esc</span>) &middot; Type aliases in Raycast (<span class="kbd text-[11px] py-0.5">&#8984; Space</span>)
+          </p>
+        </div>
+
+        <!-- Search & Print Controls -->
+        <div class="flex items-center gap-2 no-print">
+          <div class="relative flex-1 sm:w-64">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search shortcuts, keys, aliases..."
+              class="w-full pl-9 pr-8 py-1.5 text-sm bg-slate-100 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 focus:bg-white transition"
+            />
+            <button
+              id="clearSearch"
+              class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-0.5"
+              title="Clear search"
+            >
+              &#10005;
+            </button>
+          </div>
+          <button
+            id="printButton"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 active:scale-[0.98] rounded-lg shadow-sm transition whitespace-nowrap"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/>
+            </svg>
+            <span class="hidden sm:inline">Print Cheat Sheet</span>
+            <span class="sm:hidden">Print</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <nav id="tabsContainer" class="flex items-center gap-1.5 mt-3 overflow-x-auto no-scrollbar pb-1 no-print" aria-label="Categories">
+        <!-- Populated dynamically -->
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 flex-1">
+
+    <!-- Color Legend Strip -->
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-medium text-slate-600 mb-4 pb-3 border-b border-slate-200/80">
+      <span class="font-semibold text-slate-400 uppercase tracking-wider text-[10px]">Color Key:</span>
+      <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cat-ai"></span>AI &amp; Dictation</span>
+      <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cat-comms"></span>Messages &amp; Comms</span>
+      <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cat-search"></span>Search, Capture &amp; Utilities</span>
+      <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cat-code"></span>Code &amp; Development</span>
+      <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cat-sys"></span>Window Management &amp; System</span>
+    </div>
+
+    <!-- Desktop & Tablet Visual Keyboard Section (Hidden on mobile <768px & print) -->
+    <section id="keyboardSection" class="hidden md:block mb-6 no-print">
+      <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center gap-2">
+          <h2 id="keyboardTitle" class="text-sm font-bold text-slate-800 uppercase tracking-wide">Keyboard Layer</h2>
+          <span id="keyboardSubtitle" class="text-xs text-slate-500"></span>
+        </div>
+        <div id="layerSwitchers" class="flex items-center gap-1 bg-slate-200/70 p-0.5 rounded-lg">
+          <!-- Populated for quick layer toggling -->
+        </div>
+      </div>
+      <div id="keyboardMount" class="kb-shell select-none"></div>
+      <p class="text-[11px] text-slate-400 mt-1.5 text-right">
+        Unused keys are dimmed to 25% so active shortcuts pop. Hover or click any active key for details.
+      </p>
+    </section>
+
+    <!-- Shortcut Cards Container -->
+    <div id="contentMount" class="space-y-6"></div>
+
+    <!-- Empty Search State -->
+    <div id="emptyState" class="hidden text-center py-16">
+      <p class="text-lg font-semibold text-slate-700">No shortcuts match your search</p>
+      <p class="text-sm text-slate-500 mt-1">Try searching for an app name, key (e.g., <span class="kbd">E</span>), or Raycast alias (e.g., <span class="kbd kbd-alias">tabs</span>).</p>
+    </div>
+
+  </main>
+
+  <!-- Toast for copied alias feedback -->
+  <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white text-xs font-medium px-3.5 py-2 rounded-lg shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50">
+    Copied alias!
+  </div>
+
+  <!-- Minimal Footer -->
+  <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 border-t border-slate-200 text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2 no-print">
+    <span>Built for Desktop, Tablet, Mobile &amp; US Letter / A4 Landscape Printing.</span>
+    <span>Click any Raycast alias badge to copy it.</span>
+  </footer>
+
+  <!-- Plain scripts in order, as in shortcuts.html. The keys come from guide/bindings.js -->
+  <script src="guide/bindings.js"></script>
+  <script src="guide/constants.js"></script>
+  <script src="guide/render.js"></script>
+  <script src="guide/keyboard.js"></script>
+  <script src="cheatsheet/layout.js"></script>
+  <script src="cheatsheet/data.js"></script>
+  <script src="cheatsheet/app.js"></script>
+</body>
+</html>

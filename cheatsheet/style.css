@@ -1,0 +1,180 @@
+/* Base smoothness */
+body {
+  background-color: #f8fafc;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Keycap styling */
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 0.25rem 0.45rem;
+  border-radius: 0.375rem;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-bottom-width: 2px;
+  color: #1e293b;
+  white-space: nowrap;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.kbd-hyper {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+  border-bottom-color: #10b981;
+  color: #065f46;
+}
+
+.kbd-alias {
+  background: #f1f5f9;
+  border-color: #e2e8f0;
+  border-bottom-width: 1px;
+  color: #475569;
+  font-size: 0.68rem;
+}
+
+/* Category Accent Strips */
+.accent-ai { border-left: 4px solid #7c3aed; }
+.accent-comms { border-left: 4px solid #db2777; }
+.accent-search { border-left: 4px solid #2563eb; }
+.accent-code { border-left: 4px solid #d97706; }
+.accent-sys { border-left: 4px solid #059669; }
+
+/* Visual Keyboard Grid */
+.kb-shell {
+  background: #e2e8f0;
+  border: 1px solid #cbd5e1;
+  border-radius: 1rem;
+  padding: 0.625rem;
+  box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.06);
+}
+.kb-row {
+  display: grid;
+  grid-template-columns: repeat(60, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin-bottom: 0.35rem;
+}
+.kb-row:last-child {
+  margin-bottom: 0;
+}
+.kb-key {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-bottom: 2px solid #94a3b8;
+  border-radius: 0.5rem;
+  min-height: 3.1rem;
+  padding: 0.3rem 0.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.18s ease;
+  position: relative;
+  overflow: hidden;
+}
+.kb-key.inactive {
+  opacity: 0.25;
+  border-bottom-width: 1px;
+  box-shadow: none;
+}
+.kb-key.active {
+  opacity: 1;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  cursor: pointer;
+}
+.kb-key.active:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+}
+.kb-key.search-match {
+  outline: 2px solid #0f172a;
+  outline-offset: 1px;
+  transform: scale(1.03);
+  z-index: 10;
+}
+.kb-key.search-dim {
+  opacity: 0.12 !important;
+}
+.kb-mod-active {
+  background: #ecfdf5 !important;
+  border-color: #34d399 !important;
+  border-bottom-color: #059669 !important;
+  color: #065f46 !important;
+  opacity: 1 !important;
+}
+
+/* Hide scrollbar on tab strip */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Dedicated High-Contrast Print Stylesheet */
+@media print {
+  @page {
+    size: landscape;
+    margin: 0.35in;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 9pt !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  header {
+    position: static !important;
+    box-shadow: none !important;
+    border-bottom: 2px solid #000000 !important;
+    background: #ffffff !important;
+    padding: 0 0 8px 0 !important;
+    margin-bottom: 12px !important;
+  }
+  .shortcut-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+    border: 1px solid #1e293b !important;
+    background: #ffffff !important;
+    padding: 6px 8px !important;
+  }
+  .category-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 12px !important;
+  }
+  .cards-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+  .kbd {
+    border: 1px solid #000000 !important;
+    border-bottom-width: 1px !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    font-size: 7.5pt !important;
+    padding: 1px 4px !important;
+  }
+  .kbd-hyper {
+    background: #ffffff !important;
+    border-color: #059669 !important;
+    color: #000000 !important;
+    font-weight: 700 !important;
+  }
+  .kb-shell {
+    display: none !important;
+  }
+  .accent-ai { border-left: 4px solid #7c3aed !important; }
+  .accent-comms { border-left: 4px solid #db2777 !important; }
+  .accent-search { border-left: 4px solid #2563eb !important; }
+  .accent-code { border-left: 4px solid #d97706 !important; }
+  .accent-sys { border-left: 4px solid #059669 !important; }
+}
