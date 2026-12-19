@@ -32,34 +32,31 @@ const renderLayerSwitchers = () => {
 
 const matches = (text) => text.toLowerCase().includes(state.query.trim().toLowerCase());
 
-// A modifier is tinted in its family colour, even when it has its own shortcut such as hold fn. Other keys with a shortcut are white cards
-const keyClasses = (key, mapping, family) => {
+const keyClasses = (key, mapping, isMod) => {
   const classes = ['kb-key'];
-  if (family) classes.push('mod', `mod-${family}`);
-  if (mapping) classes.push('active');
-  if (mapping && !family) classes.push('action', COLOR_STYLES[mapping.color].top);
-  if (!mapping && !family) classes.push('inactive');
+  if (isMod && !mapping) classes.push('kb-mod-active');
+  else if (mapping) classes.push('active', COLOR_STYLES[mapping.color].bg, COLOR_STYLES[mapping.color].border);
+  else classes.push('inactive');
   if (!state.query.trim()) return classes.join(' ');
   if (mapping) classes.push(matches(`${key.label} ${mapping.label} ${mapping.sub || ''} ${mapping.q}`) ? 'search-match' : 'search-dim');
-  else if (!family) classes.push('search-dim');
+  else if (!isMod) classes.push('search-dim');
   return classes.join(' ');
 };
 
 const keyCapHtml = (key, layer) => {
   const mapping = layer.keys[key.id];
-  const family = layer.mods[key.id];
-  const text = family ? '' : mapping ? COLOR_STYLES[mapping.color].text : 'text-slate-500';
-  const icon = mapping?.icon && !family ? iconHtml(mapping.icon) : '';
+  const isMod = layer.mods.includes(key.id);
+  const text = mapping ? COLOR_STYLES[mapping.color].text : 'text-slate-500';
   const attributes = mapping ? `data-query="${escapeHtml(mapping.q)}" title="Filter: ${escapeHtml(mapping.label)}"` : '';
   const sub = mapping?.sub ? `<div class="text-[8px] font-medium leading-tight text-slate-600 truncate">${escapeHtml(mapping.sub)}</div>` : '';
   const body = mapping
     ? `<div class="mt-auto"><div class="text-[9.5px] font-semibold leading-tight text-slate-900 truncate">${escapeHtml(mapping.label)}</div>${sub}</div>`
-    : family
-      ? '<div class="mt-auto text-[8px] font-bold leading-none">HOLD</div>'
+    : isMod
+      ? '<div class="mt-auto text-[8px] font-bold text-emerald-700 leading-none">HOLD</div>'
       : '';
   return [
-    `<div class="${keyClasses(key, mapping, family)}" style="grid-column: span ${key.span} / span ${key.span};" ${attributes}>`,
-    `<div class="text-[9.5px] font-bold leading-none ${text}">${escapeHtml(key.label)}</div>${icon}${body}</div>`,
+    `<div class="${keyClasses(key, mapping, isMod)}" style="grid-column: span ${key.span} / span ${key.span};" ${attributes}>`,
+    `<div class="text-[9.5px] font-bold leading-none ${text}">${escapeHtml(key.label)}</div>${body}</div>`,
   ].join('');
 };
 

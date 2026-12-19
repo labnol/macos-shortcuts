@@ -79,7 +79,7 @@ const layerKeys = (rows) => {
   return Object.fromEntries(
     [...byKey].map(([id, [first, second]]) => [
       id,
-      { label: markOf(first) + nameOf(first), sub: second && markOf(second) + nameOf(second), color: colourOf(first), icon: first.icon, q: first.t },
+      { label: markOf(first) + nameOf(first), sub: second && markOf(second) + nameOf(second), color: colourOf(first), q: first.t },
     ])
   );
 };
