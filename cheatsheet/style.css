@@ -91,13 +91,24 @@ body {
 .kb-key.search-dim {
   opacity: 0.12 !important;
 }
-.kb-mod-active {
-  background: #ecfdf5 !important;
-  border-color: #34d399 !important;
-  border-bottom-color: #059669 !important;
-  color: #065f46 !important;
-  opacity: 1 !important;
-}
+/* Action keys: a white card with a coloured top edge, meaning tap this key */
+.kb-key.action { background: #ffffff; border-top-width: 3px; }
+.top-ai { border-top-color: #7c3aed; }
+.top-comms { border-top-color: #db2777; }
+.top-search { border-top-color: #2563eb; }
+.top-code { border-top-color: #d97706; }
+.top-sys { border-top-color: #059669; }
+.kb-key .icon { position: absolute; top: 0.3rem; right: 0.3rem; width: 1rem; height: 1rem; font-size: 0.8rem; line-height: 1rem; text-align: center; }
+
+/* Modifiers: a soft tint in their family colour and a dot, meaning hold this key */
+.kb-key.mod { opacity: 1; }
+.kb-key.mod::after { content: ''; position: absolute; top: 0.35rem; right: 0.35rem; width: 0.4rem; height: 0.4rem; border-radius: 9999px; background: var(--mod); }
+.kb-key.mod > div { color: var(--mod-ink); }
+.mod-hyper { --mod: #059669; --mod-ink: #065f46; background: #ecfdf5; border-color: #6ee7b7; border-bottom-color: #059669; }
+.mod-shift { --mod: #34d399; --mod-ink: #047857; background: #f0fdf4; border-color: #bbf7d0; border-bottom-color: #4ade80; }
+.mod-window { --mod: #d97706; --mod-ink: #92400e; background: #fffbeb; border-color: #fcd34d; border-bottom-color: #d97706; }
+.mod-capture { --mod: #2563eb; --mod-ink: #1e40af; background: #eff6ff; border-color: #93c5fd; border-bottom-color: #2563eb; }
+.mod-talk { --mod: #0891b2; --mod-ink: #155e75; background: #ecfeff; border-color: #67e8f9; border-bottom-color: #0891b2; }
 
 /* Hide scrollbars on mobile tab strip */
 .no-scrollbar::-webkit-scrollbar { display: none; }
