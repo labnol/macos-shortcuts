@@ -36,15 +36,14 @@ const LAYER_ROWS = {
 
 const colourOf = (row) => SHEET_COLOURS[row.c] ?? 'sys';
 
-// In-app shortcuts and alias-only commands go together, as neither is on a keyboard
-const tabOf = (row) => (row.k && TAB_OF_CONTEXT[contextOf(row)]) || 'dev';
+// In-app shortcuts have no keyboard of their own
+const tabOf = (row) => TAB_OF_CONTEXT[contextOf(row)] ?? 'dev';
 
 const groupOf = (row) => (row.g === APPS && placeOf(row)?.layer === 'Hyper+Shift' ? 'Apps with Shift' : row.g);
 
 const keyLabel = (key) => SYMBOLS[key] || key;
 
 const keysOf = (row) => {
-  if (!row.k) return ['⌘ Space']; // Open Raycast, then type the alias
   const gesture = gestureOf(row.k);
   if (gesture) return [`${gesture[0]} ${keyLabel(gesture[1])}`];
   const steps = row.k.split(' > ');
@@ -52,14 +51,14 @@ const keysOf = (row) => {
   return row.k.split('+').map(keyLabel);
 };
 
-const itemOf = (row, cat, group) => ({ group, cat, color: colourOf(row), name: row.t, keys: keysOf(row), alias: row.a, desc: row.n });
+const itemOf = (row, cat, group) => ({ group, cat, color: colourOf(row), name: row.t, keys: keysOf(row), desc: row.n });
 
 const tabIndex = ({ cat }) => SHEET_TABS.findIndex(({ id }) => id === cat);
 
-/** @returns the cards: the weekly plan first, then every shortcut in tab order, so All lists groups as the tabs do */
+/** @returns the cards: the weekly plan first, then every shortcut with a key in tab order, so All lists groups as the tabs do. Alias-only commands have nothing to show */
 const sheetItems = () => [
   ...PLAN.flatMap(([week, ids]) => ids.map((id) => itemOf(findRow(id), 'quickstart', `Quick Start: ${week}`))),
-  ...BINDINGS.map((row) => itemOf(row, tabOf(row), groupOf(row))).toSorted((a, b) => tabIndex(a) - tabIndex(b)),
+  ...BINDINGS.filter((row) => row.k).map((row) => itemOf(row, tabOf(row), groupOf(row))).toSorted((a, b) => tabIndex(a) - tabIndex(b)),
 ];
 
 // ⇧ marks the Hyper Shift shortcut on a key, and a gesture says how to press it

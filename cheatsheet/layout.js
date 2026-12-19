@@ -1,6 +1,6 @@
 // The cheatsheet's fixed parts: tabs, the keyboard's shape, the layers' titles and the colour classes
 
-// Each tab shows its cards and the keyboard layer named here. In apps & aliases has no keyboard
+// Each tab shows its cards and the keyboard layer named here. In apps has no keyboard
 const SHEET_TABS = [
   { id: 'all', label: 'All Shortcuts', layer: 'apps' },
   { id: 'quickstart', label: 'Quick Start', layer: 'actions' },
@@ -9,7 +9,7 @@ const SHEET_TABS = [
   { id: 'windows', label: 'Windows', layer: 'windows' },
   { id: 'ai', label: 'AI & Dictation', layer: 'ai' },
   { id: 'captures', label: 'Captures', layer: 'captures' },
-  { id: 'dev', label: 'In apps & aliases', layer: null },
+  { id: 'dev', label: 'In apps', layer: null },
 ];
 
 /* Physical Mac Keyboard Rows (total span per row = 60 units) */

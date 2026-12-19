@@ -2,7 +2,6 @@
 
 const SHORTCUTS = sheetItems();
 const LAYER_MAPS = sheetLayers();
-const TOAST_MS = 1400;
 
 const state = { cat: 'all', layer: 'apps', query: '' };
 
@@ -14,18 +13,6 @@ const contentMount = $('contentMount');
 const emptyState = $('emptyState');
 const searchInput = $('searchInput');
 const clearSearch = $('clearSearch');
-const toast = $('toast');
-
-const showToast = (message) => {
-  toast.textContent = message;
-  toast.classList.remove('opacity-0');
-  setTimeout(() => toast.classList.add('opacity-0'), TOAST_MS);
-};
-
-const copyAlias = async (alias) => {
-  await navigator.clipboard.writeText(alias);
-  showToast(`Copied alias: ${alias}`);
-};
 
 const renderTabs = () => {
   tabsContainer.innerHTML = SHEET_TABS.map(({ id, label }) => {
@@ -88,12 +75,9 @@ const keysHtmlFor = (keys) =>
   keys.map((key) => `<span class="kbd ${key === 'Hyper' ? 'kbd-hyper' : ''}">${escapeHtml(key)}</span>`).join('<span class="text-slate-300 text-[10px] font-bold">+</span>');
 
 const cardHtml = (item) => {
-  const alias = item.alias
-    ? `<button data-alias="${escapeHtml(item.alias)}" class="kbd kbd-alias hover:bg-slate-200 hover:text-slate-900 transition no-print" title="Copy Raycast alias '${escapeHtml(item.alias)}'">${escapeHtml(item.alias)}</button><span class="kbd kbd-alias hidden print-only">${escapeHtml(item.alias)}</span>`
-    : '';
   return [
     `<article class="shortcut-card bg-white rounded-xl border border-slate-200 ${COLOR_STYLES[item.color].accent} p-3.5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-2.5">`,
-    `<div><div class="flex items-start justify-between gap-2"><h3 class="text-sm font-semibold text-slate-900 leading-snug">${escapeHtml(item.name)}</h3>${alias}</div>`,
+    `<div><div class="flex items-start justify-between gap-2"><h3 class="text-sm font-semibold text-slate-900 leading-snug">${escapeHtml(item.name)}</h3></div>`,
     `<p class="text-xs text-slate-500 mt-0.5 leading-snug">${escapeHtml(item.desc)}</p></div>`,
     `<div class="flex flex-wrap items-center gap-1 pt-1">${keysHtmlFor(item.keys)}</div></article>`,
   ].join('');
@@ -109,7 +93,7 @@ const sectionHtml = ([group, items]) =>
 
 const renderCards = () => {
   const shown = SHORTCUTS.filter(
-    (item) => (state.cat === 'all' || item.cat === state.cat) && matches(`${item.name} ${item.desc} ${item.keys.join(' ')} ${item.alias} ${item.group}`)
+    (item) => (state.cat === 'all' || item.cat === state.cat) && matches(`${item.name} ${item.desc} ${item.keys.join(' ')} ${item.group}`)
   );
   emptyState.classList.toggle('hidden', shown.length > 0);
   contentMount.innerHTML = [...Map.groupBy(shown, (item) => item.group)].map(sectionHtml).join('');
@@ -143,11 +127,6 @@ layerSwitchers.addEventListener('click', ({ target }) => {
 keyboardMount.addEventListener('click', ({ target }) => {
   const key = target.closest('.kb-key.active');
   if (key) search(key.dataset.query);
-});
-
-contentMount.addEventListener('click', ({ target }) => {
-  const alias = target.closest('[data-alias]');
-  if (alias) copyAlias(alias.dataset.alias);
 });
 
 searchInput.addEventListener('input', () => search(searchInput.value));

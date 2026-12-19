@@ -31,14 +31,6 @@ body {
   color: #065f46;
 }
 
-.kbd-alias {
-  background: #f1f5f9;
-  border-color: #e2e8f0;
-  border-bottom-width: 1px;
-  color: #475569;
-  font-size: 0.68rem;
-}
-
 /* Category Accent Strips */
 .accent-ai { border-left: 4px solid #7c3aed; }
 .accent-comms { border-left: 4px solid #db2777; }
@@ -125,9 +117,6 @@ body {
   }
   .no-print {
     display: none !important;
-  }
-  .print-only {
-    display: block !important;
   }
   header {
     position: static !important;

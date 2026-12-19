@@ -25,7 +25,7 @@
             Mac &amp; Hyper Key Cheat Sheet
           </h1>
           <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
-            Hold <span class="kbd kbd-hyper text-[11px] py-0.5">Caps Lock</span> for <strong class="text-emerald-700">Hyper</strong> (tap for <span class="kbd text-[11px] py-0.5">Esc</span>) &middot; Type aliases in Raycast (<span class="kbd text-[11px] py-0.5">&#8984; Space</span>)
+            Hold <span class="kbd kbd-hyper text-[11px] py-0.5">Caps Lock</span> for <strong class="text-emerald-700">Hyper</strong> (tap for <span class="kbd text-[11px] py-0.5">Esc</span>)
           </p>
         </div>
 
@@ -38,7 +38,7 @@
             <input
               id="searchInput"
               type="text"
-              placeholder="Search shortcuts, keys, aliases..."
+              placeholder="Search shortcuts and keys..."
               class="w-full pl-9 pr-8 py-1.5 text-sm bg-slate-100 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 focus:bg-white transition"
             />
             <button
@@ -105,20 +105,14 @@
     <!-- Empty Search State -->
     <div id="emptyState" class="hidden text-center py-16">
       <p class="text-lg font-semibold text-slate-700">No shortcuts match your search</p>
-      <p class="text-sm text-slate-500 mt-1">Try searching for an app name, key (e.g., <span class="kbd">E</span>), or Raycast alias (e.g., <span class="kbd kbd-alias">tabs</span>).</p>
+      <p class="text-sm text-slate-500 mt-1">Try searching for an app name or a key (e.g., <span class="kbd">E</span>).</p>
     </div>
 
   </main>
 
-  <!-- Toast for copied alias feedback -->
-  <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white text-xs font-medium px-3.5 py-2 rounded-lg shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50">
-    Copied alias!
-  </div>
-
   <!-- Minimal Footer -->
   <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 border-t border-slate-200 text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2 no-print">
     <span>Built for Desktop, Tablet, Mobile &amp; US Letter / A4 Landscape Printing.</span>
-    <span>Click any Raycast alias badge to copy it.</span>
   </footer>
 
   <!-- Plain scripts in order, as in shortcuts.html. The keys come from guide/bindings.js -->
