@@ -57,7 +57,7 @@ const litKeys = (layer) => {
   return layer.split('+').flatMap((key) => HELD_KEYS[key] || key);
 };
 
-// Glyphs only, such as ✦ ⇧, so the keys on a one-board page have room for their labels
+// Glyphs only, such as ❖ ⇧, so the keys on a one-board page have room for their labels
 const holdHtml = (row) => `<em>${gestureOf(row.k)?.[0] || placeOf(row).layer.split('+').map((key) => MODIFIER_LABELS[key]?.split(' ')[0] || key).join(' ')}</em>`;
 
 const nameOf = (row) => row.l || row.t.replace(/^(Switch to|Open|Go to) /, '');
@@ -88,7 +88,7 @@ const isChosen = (row, key, layer) =>
 const keyHtml = ([key, width, legend = key], rows, layer) => {
   const keyRows = rows.get(key) ?? [];
   const [row] = keyRows;
-  // On a one-board page, ✦ marks the keys to press with Caps Lock
+  // On a one-board page, ❖ marks the keys to press with Caps Lock
   const hyper = key === 'Caps' && ONE_BOARD.includes(layer) && [...rows.values()].flat().some((item) => placeOf(item).layer.startsWith('Hyper'));
   const lit = hyper || litKeys(layer).includes(key);
   const classes = [
@@ -99,7 +99,7 @@ const keyHtml = ([key, width, legend = key], rows, layer) => {
     CATEGORIES[row?.c] && `tone-${row.c}`,
   ];
   const attributes = `class="${classes.filter(Boolean).join(' ')}" style="--u:${width}"`;
-  const hint = key === 'Caps' && lit ? '<small>✦ Hyper</small>' : '';
+  const hint = key === 'Caps' && lit ? `<small>${MODIFIER_LABELS.Hyper}</small>` : '';
   if (!row) return `<div ${attributes}><b>${escapeHtml(legend)}</b>${hint}</div>`;
   const label = `<b>${escapeHtml(SYMBOLS[key] || legend)}${layer === OVERLAY ? overlayHoldHtml(row) : ''}</b>`;
   return [

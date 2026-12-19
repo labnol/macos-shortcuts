@@ -90,7 +90,7 @@ const OVERLAY = 'Overlay'; // Layer that shows several modifier sets on one keyb
 
 // The sets on the overlay. Each key there is marked with what to hold
 const OVERLAY_SETS = [
-  { layer: 'Hyper', hold: 'Hold Caps Lock', mark: '✦' },
+  { layer: 'Hyper', hold: 'Hold Caps Lock', mark: '❖' },
   { layer: 'Shift+Cmd', hold: 'Hold Shift and Command' },
 ];
 
@@ -99,7 +99,7 @@ const MODE = { RECALL: 'recall', MATCH: 'match', ALIAS: 'alias' };
 const FRAME_GRID = { COLUMNS: 24, ROWS: 12 }; // Window frames in bindings.js use this grid
 
 // A modifier's badge is always its glyph and its name
-const MODIFIER_LABELS = { Hyper: '✦ Hyper', Control: '⌃ Ctrl', Option: '⌥ Opt', Shift: '⇧ Shift', Cmd: '⌘ Cmd' };
+const MODIFIER_LABELS = { Hyper: '❖ Hyper', Control: '⌃ Ctrl', Option: '⌥ Opt', Shift: '⇧ Shift', Cmd: '⌘ Cmd' };
 
 const MODIFIERS = Object.keys(MODIFIER_LABELS);
 
