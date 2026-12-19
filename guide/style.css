@@ -171,7 +171,7 @@ button.key:active { transform: translateY(2px); box-shadow: none; }
 /* Keys to hold look like the modifier badges */
 .key.lit { background: var(--mod); border-color: var(--mod-line); box-shadow: 0 2px 0 var(--mod-line); color: var(--mod-ink); }
 .key.lit::after { content: ''; position: absolute; top: 8px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--mod-ink); }
-.key.chosen { outline: 3px solid var(--led); outline-offset: 0; }
+.key.chosen { outline: 3px solid var(--ink); outline-offset: 0; } /* Not green, which marks the keys to hold */
 
 /* Captures page: each key is marked with the set it belongs to */
 .key b .mark { display: inline; margin-left: 4px; }

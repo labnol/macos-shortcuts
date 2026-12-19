@@ -98,10 +98,10 @@ const MODE = { RECALL: 'recall', MATCH: 'match', ALIAS: 'alias' };
 
 const FRAME_GRID = { COLUMNS: 24, ROWS: 12 }; // Window frames in bindings.js use this grid
 
-const MODIFIERS = ['Hyper', 'Control', 'Option', 'Shift', 'Cmd'];
-
 // A modifier's badge is always its glyph and its name
 const MODIFIER_LABELS = { Hyper: '✦ Hyper', Control: '⌃ Ctrl', Option: '⌥ Opt', Shift: '⇧ Shift', Cmd: '⌘ Cmd' };
+
+const MODIFIERS = Object.keys(MODIFIER_LABELS);
 
 // Board keys that light up for each modifier. Others light their left-hand key only, so each is marked once
 const HELD_KEYS = { Hyper: 'Caps' };
@@ -144,11 +144,13 @@ const KEY_ROWS = [
   ],
 ];
 
+const HYPER_TIP = `Hold <kbd class="mod">${MODIFIER_LABELS.Hyper}</kbd> (Caps Lock), then press a key. Add <kbd class="mod">${MODIFIER_LABELS.Shift}</kbd> for the second action on a key.`;
+
 // The legend above each one-board keyboard
 const TIPS = {
-  [DICTATION]: 'Hold a key to talk. <kbd class="mod">✦ Hyper</kbd> keys are hands-free: press once to start and again to stop.',
-  [ACTIONS]: 'Hold <kbd class="mod">✦ Hyper</kbd> (Caps Lock), then press a key. Add <kbd class="mod">⇧ Shift</kbd> for the second action on a key.',
-  [AI]: 'Hold <kbd class="mod">✦ Hyper</kbd> (Caps Lock), then press a key. Add <kbd class="mod">⇧ Shift</kbd> for the second action on a key.',
+  [DICTATION]: `Hold a key to talk. <kbd class="mod">${MODIFIER_LABELS.Hyper}</kbd> keys are hands-free: press once to start and again to stop.`,
+  [ACTIONS]: HYPER_TIP,
+  [AI]: HYPER_TIP,
 };
 
 // Window arrangements for the ultrawide, each a Raycast Window Layout: [icon, key held with Control + Option, relative width]

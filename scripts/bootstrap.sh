@@ -98,7 +98,7 @@ cat <<CHECK
   In Raycast add this Script Commands folder once, replacing any old registration
   $root/commands
   Set Caps Lock to Hyper (Ctrl+Option+Command), tap for Escape.
-  Use shortcuts.html to restore aliases and hotkeys.
+  Use shortcuts.html to restore hotkeys, and guide/bindings.js for aliases.
   Install Gmail, Helpdesk, X and YouTube as Chrome apps.
   Set the dictation and AI keys in Raycast, Gemini, Claude and ChatGPT (docs/SETUP.md step 7).
   Set Quick Add to Hyper N and Quick Ramble to Hyper Shift N in Todoist.

@@ -48,7 +48,7 @@ const layersIn = (context) => {
 const layerName = (layer) => {
   if (!layer) return 'No modifier';
   if (layer.endsWith(' >')) return `${layer.slice(0, -2)} then`;
-  return layer.split('+').map((key) => SYMBOLS[key] || key).join(' ');
+  return layer.split('+').map((key) => MODIFIER_LABELS[key] || key).join(' ');
 };
 
 const litKeys = (layer) => {
@@ -57,8 +57,8 @@ const litKeys = (layer) => {
   return layer.split('+').flatMap((key) => HELD_KEYS[key] || key);
 };
 
-// Hyper is ✦, so the keys on a one-board page have room for their labels
-const holdHtml = (row) => `<em>${(gestureOf(row.k)?.[0] || layerName(placeOf(row).layer)).replace('Hyper', '✦')}</em>`;
+// Glyphs only, such as ✦ ⇧, so the keys on a one-board page have room for their labels
+const holdHtml = (row) => `<em>${gestureOf(row.k)?.[0] || placeOf(row).layer.split('+').map((key) => MODIFIER_LABELS[key]?.split(' ')[0] || key).join(' ')}</em>`;
 
 const nameOf = (row) => row.l || row.t.replace(/^(Switch to|Open|Go to) /, '');
 

@@ -1,10 +1,9 @@
-// Colours for the cheatsheet categories, read by the Tailwind script loaded just before
+// The cheatsheet's font and category colours, read by the Tailwind script loaded just before
 tailwind.config = {
   theme: {
     extend: {
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
         // Strict 5-color category palette

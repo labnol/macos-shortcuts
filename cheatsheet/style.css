@@ -4,7 +4,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Keycap styling */
 .kbd {
   display: inline-flex;
   align-items: center;
@@ -30,7 +29,6 @@ body {
   color: #065f46;
 }
 
-/* Left-edge color accent strips */
 .accent-ai { border-left: 4px solid #7c3aed; }
 .accent-comms { border-left: 4px solid #db2777; }
 .accent-search { border-left: 4px solid #2563eb; }
@@ -99,7 +97,6 @@ body {
   opacity: 1 !important;
 }
 
-/* Hide scrollbars on mobile tab strip */
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
@@ -128,9 +125,6 @@ body {
   main {
     padding: 0 !important;
     max-width: 100% !important;
-  }
-  .kb-shell, #keyboardSection {
-    display: none !important;
   }
   .category-section {
     break-inside: avoid;

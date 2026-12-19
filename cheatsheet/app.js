@@ -43,26 +43,27 @@ const keyClasses = (key, mapping, isMod) => {
   return classes.join(' ');
 };
 
+const keyBodyHtml = (mapping, isMod) => {
+  if (isMod && !mapping) return '<div class="mt-auto text-[8px] font-bold text-emerald-700 leading-none">HOLD</div>';
+  if (!mapping) return '';
+  const sub = mapping.sub ? `<div class="text-[8px] font-medium leading-tight text-slate-600 truncate">${escapeHtml(mapping.sub)}</div>` : '';
+  return `<div class="mt-auto"><div class="text-[9.5px] font-semibold leading-tight text-slate-900 truncate">${escapeHtml(mapping.label)}</div>${sub}</div>`;
+};
+
 const keyCapHtml = (key, layer) => {
   const mapping = layer.keys[key.id];
   const isMod = layer.mods.includes(key.id);
   const text = mapping ? COLOR_STYLES[mapping.color].text : 'text-slate-500';
   const attributes = mapping ? `data-query="${escapeHtml(mapping.q)}" title="Filter: ${escapeHtml(mapping.label)}"` : '';
-  const sub = mapping?.sub ? `<div class="text-[8px] font-medium leading-tight text-slate-600 truncate">${escapeHtml(mapping.sub)}</div>` : '';
-  const body = mapping
-    ? `<div class="mt-auto"><div class="text-[9.5px] font-semibold leading-tight text-slate-900 truncate">${escapeHtml(mapping.label)}</div>${sub}</div>`
-    : isMod
-      ? '<div class="mt-auto text-[8px] font-bold text-emerald-700 leading-none">HOLD</div>'
-      : '';
   return [
     `<div class="${keyClasses(key, mapping, isMod)}" style="grid-column: span ${key.span} / span ${key.span};" ${attributes}>`,
-    `<div class="text-[9.5px] font-bold leading-none ${text}">${escapeHtml(key.label)}</div>${body}</div>`,
+    `<div class="text-[9.5px] font-bold leading-none ${text}">${escapeHtml(key.label)}</div>${keyBodyHtml(mapping, isMod)}</div>`,
   ].join('');
 };
 
 const renderKeyboard = () => {
   const layer = LAYER_MAPS[state.layer];
-  const hidden = !layer || state.cat === 'dev';
+  const hidden = state.cat === 'dev';
   keyboardSection.classList.toggle('md:hidden', hidden);
   if (hidden) return;
   $('keyboardTitle').textContent = layer.title;
