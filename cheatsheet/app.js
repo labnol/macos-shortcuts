@@ -74,14 +74,12 @@ const renderKeyboard = () => {
 const keysHtmlFor = (keys) =>
   keys.map((key) => `<span class="kbd ${key === 'Hyper' ? 'kbd-hyper' : ''}">${escapeHtml(key)}</span>`).join('<span class="text-slate-300 text-[10px] font-bold">+</span>');
 
-const cardHtml = (item) => {
-  return [
+const cardHtml = (item) =>
+  [
     `<article class="shortcut-card bg-white rounded-xl border border-slate-200 ${COLOR_STYLES[item.color].accent} p-3.5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-2.5">`,
-    `<div><div class="flex items-start justify-between gap-2"><h3 class="text-sm font-semibold text-slate-900 leading-snug">${escapeHtml(item.name)}</h3></div>`,
-    `<p class="text-xs text-slate-500 mt-0.5 leading-snug">${escapeHtml(item.desc)}</p></div>`,
-    `<div class="flex flex-wrap items-center gap-1 pt-1">${keysHtmlFor(item.keys)}</div></article>`,
+    `<h3 class="text-sm font-semibold text-slate-900 leading-snug">${escapeHtml(item.name)}</h3>`,
+    `<div class="flex flex-wrap items-center gap-1">${keysHtmlFor(item.keys)}</div></article>`,
   ].join('');
-};
 
 const sectionHtml = ([group, items]) =>
   [
@@ -93,7 +91,7 @@ const sectionHtml = ([group, items]) =>
 
 const renderCards = () => {
   const shown = SHORTCUTS.filter(
-    (item) => (state.cat === 'all' || item.cat === state.cat) && matches(`${item.name} ${item.desc} ${item.keys.join(' ')} ${item.group}`)
+    (item) => (state.cat === 'all' || item.cat === state.cat) && matches(`${item.name} ${item.keys.join(' ')} ${item.group}`)
   );
   emptyState.classList.toggle('hidden', shown.length > 0);
   contentMount.innerHTML = [...Map.groupBy(shown, (item) => item.group)].map(sectionHtml).join('');

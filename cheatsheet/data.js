@@ -51,7 +51,7 @@ const keysOf = (row) => {
   return row.k.split('+').map(keyLabel);
 };
 
-const itemOf = (row, cat, group) => ({ group, cat, color: colourOf(row), name: row.t, keys: keysOf(row), desc: row.n });
+const itemOf = (row, cat, group) => ({ group, cat, color: colourOf(row), name: row.t, keys: keysOf(row) });
 
 const tabIndex = ({ cat }) => SHEET_TABS.findIndex(({ id }) => id === cat);
 
